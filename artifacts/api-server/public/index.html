@@ -1,146 +1,190 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bibliothèque</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #0f0f13; --surface: #1a1a24; --surface2: #222232;
-      --border: #2e2e40; --accent: #7c6af7; --accent2: #e96dc0;
-      --text: #e8e8f0; --muted: #8888a8; --radius: 12px;
-      --star: #f59e0b; --green: #22c55e; --red: #ef4444;
-    }
-    body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bibliothèque</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f0f13;--surface:#1a1a24;--surface2:#222232;--surface3:#2a2a3e;
+  --border:#2e2e40;--accent:#7c6af7;--accent2:#e96dc0;
+  --text:#e8e8f0;--muted:#8888a8;--radius:12px;
+  --star:#f59e0b;--green:#22c55e;--red:#ef4444;--blue:#38bdf8;--orange:#fb923c;
+}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
 
-    /* ── HEADER ── */
-    header { padding: 0 2rem; height: 60px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--surface); position: sticky; top: 0; z-index: 50; gap: 1rem; }
-    .logo { font-size: 1.3rem; font-weight: 800; white-space: nowrap; }
-    .logo span { color: var(--accent); }
-    nav { display: flex; gap: 0.25rem; }
-    nav button { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.85rem; padding: 0.4rem 0.8rem; border-radius: 6px; transition: all 0.15s; white-space: nowrap; }
-    nav button.active, nav button:hover { background: var(--accent); color: white; }
-    .search-bar { display: flex; gap: 0.4rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.4rem 0.7rem; align-items: center; min-width: 240px; }
-    .search-bar input { background: none; border: none; outline: none; color: var(--text); font-size: 0.85rem; flex: 1; }
-    .search-bar input::placeholder { color: var(--muted); }
-    .search-bar button { background: var(--accent); border: none; border-radius: 5px; color: white; padding: 0.25rem 0.65rem; cursor: pointer; font-size: 0.8rem; }
+/* HEADER */
+header{padding:0 1.5rem;height:58px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:1rem;background:var(--surface);position:sticky;top:0;z-index:50}
+.logo{font-size:1.25rem;font-weight:800;white-space:nowrap;flex-shrink:0}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:2px;flex:1;justify-content:center}
+nav button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.82rem;padding:0.4rem 0.75rem;border-radius:6px;transition:all .15s;white-space:nowrap}
+nav button.active,nav button:hover{background:var(--accent);color:#fff}
+.search-bar{display:flex;gap:0.35rem;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:0.35rem 0.65rem;align-items:center;width:230px;flex-shrink:0}
+.search-bar input{background:none;border:none;outline:none;color:var(--text);font-size:0.82rem;flex:1;min-width:0}
+.search-bar input::placeholder{color:var(--muted)}
+.search-bar button{background:var(--accent);border:none;border-radius:5px;color:#fff;padding:.2rem .55rem;cursor:pointer;font-size:0.78rem}
 
-    /* ── MAIN ── */
-    main { max-width: 1200px; margin: 0 auto; padding: 2rem; }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
+/* MAIN */
+main{max-width:1200px;margin:0 auto;padding:1.75rem}
+.tab-content{display:none}
+.tab-content.active{display:block}
 
-    /* ── HERO ── */
-    .hero { text-align: center; padding: 2.5rem 1rem 1.5rem; }
-    .hero h1 { font-size: 2.6rem; font-weight: 800; margin-bottom: 0.6rem; }
-    .hero h1 em { font-style: normal; color: var(--accent); }
-    .hero p { color: var(--muted); font-size: 1rem; margin-bottom: 1.5rem; }
-    .stats { display: flex; gap: 1rem; justify-content: center; margin-bottom: 2rem; }
-    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.85rem 1.25rem; text-align: center; }
-    .stat .num { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
-    .stat .label { color: var(--muted); font-size: 0.75rem; margin-top: 0.1rem; }
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-    .section-header h2 { font-size: 1.15rem; font-weight: 600; }
+/* HERO */
+.hero{text-align:center;padding:2rem 1rem 1.5rem}
+.hero h1{font-size:2.4rem;font-weight:800;margin-bottom:.5rem}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);font-size:.95rem;margin-bottom:1.25rem}
+.stats{display:flex;gap:.85rem;justify-content:center;margin-bottom:1.75rem;flex-wrap:wrap}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.75rem 1.2rem;text-align:center;min-width:100px}
+.stat .num{font-size:1.7rem;font-weight:700;color:var(--accent)}
+.stat .label{color:var(--muted);font-size:.72rem;margin-top:.1rem}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem}
+.section-header h2{font-size:1.1rem;font-weight:600}
 
-    /* ── GENRE FILTERS ── */
-    .genre-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
-    .genre-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 0.3rem 0.85rem; font-size: 0.78rem; cursor: pointer; color: var(--muted); transition: all 0.15s; }
-    .genre-chip:hover { border-color: var(--accent); color: var(--text); }
-    .genre-chip.active { background: var(--accent); border-color: var(--accent); color: white; }
+/* GENRE CHIPS */
+.genre-filters{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.chip{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:.28rem .8rem;font-size:.75rem;cursor:pointer;color:var(--muted);transition:all .15s;user-select:none}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
 
-    /* ── GRID & CARDS ── */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: transform 0.15s, border-color 0.15s; position: relative; }
-    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .card-cover { height: 110px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 800; color: rgba(255,255,255,0.9); text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
-    .card-body { padding: 0.75rem; }
-    .card-title { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.2rem; line-height: 1.3; }
-    .card-sub { color: var(--muted); font-size: 0.75rem; }
-    .card-genre { display: inline-block; margin-top: 0.4rem; background: rgba(124,106,247,0.15); color: var(--accent); border-radius: 4px; padding: 0.12rem 0.4rem; font-size: 0.68rem; }
-    .card-rating { display: flex; align-items: center; gap: 0.25rem; margin-top: 0.4rem; font-size: 0.72rem; color: var(--star); }
-    .save-btn { position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,0.5); border: none; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.85rem; transition: background 0.15s; backdrop-filter: blur(4px); }
-    .save-btn:hover { background: rgba(0,0,0,0.75); }
-    .save-btn.saved { color: var(--accent2); }
-    .empty { text-align: center; padding: 3rem; color: var(--muted); font-size: 0.9rem; }
+/* GRID + CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.9rem;margin-bottom:2.25rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s;position:relative}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card-cover{height:210px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.card-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.card-cover .initials{font-size:1.8rem;font-weight:800;color:rgba(255,255,255,.9);text-shadow:0 2px 8px rgba(0,0,0,.4);z-index:1}
+.card-body{padding:.7rem}
+.card-title{font-size:.82rem;font-weight:600;margin-bottom:.2rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-sub{color:var(--muted);font-size:.72rem}
+.card-genre{display:inline-block;margin-top:.35rem;background:rgba(124,106,247,.15);color:var(--accent);border-radius:4px;padding:.1rem .38rem;font-size:.66rem}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:.4rem}
+.card-rating{font-size:.7rem;color:var(--star)}
+.card-status{font-size:.65rem;padding:.1rem .4rem;border-radius:4px;font-weight:600}
+.status-want_to{background:rgba(56,189,248,.15);color:var(--blue)}
+.status-in_progress{background:rgba(251,146,60,.15);color:var(--orange)}
+.status-completed{background:rgba(34,197,94,.15);color:var(--green)}
+.save-btn{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.55);border:none;border-radius:50%;width:27px;height:27px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.82rem;transition:background .15s;backdrop-filter:blur(4px);z-index:2;color:#fff}
+.save-btn:hover{background:rgba(0,0,0,.78)}
+.save-btn.saved{color:var(--accent2)}
+.empty{text-align:center;padding:2.5rem;color:var(--muted);font-size:.88rem}
 
-    /* ── MODAL ── */
-    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100; align-items: center; justify-content: center; padding: 1rem; }
-    .modal-overlay.open { display: flex; }
-    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
-    .modal-close { position: absolute; top: 1rem; right: 1rem; background: var(--surface2); border: none; border-radius: 50%; width: 30px; height: 30px; color: var(--muted); cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
-    .modal-close:hover { color: var(--text); }
-    .modal-cover { width: 100%; height: 130px; border-radius: 8px; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 800; color: rgba(255,255,255,0.9); }
-    .modal h2 { font-size: 1.3rem; margin-bottom: 0.35rem; }
-    .modal .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.75rem; }
-    .modal .desc { line-height: 1.6; font-size: 0.9rem; color: var(--text); margin-bottom: 1.25rem; }
-    .modal-actions { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
-    .btn { padding: 0.5rem 1rem; border-radius: 7px; border: none; cursor: pointer; font-size: 0.85rem; transition: opacity 0.15s; }
-    .btn-primary { background: var(--accent); color: white; }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-danger { background: transparent; border: 1px solid var(--red); color: var(--red); }
-    .btn:hover { opacity: 0.85; }
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:100;align-items:flex-start;justify-content:center;padding:1.5rem 1rem;overflow-y:auto}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.6rem;max-width:580px;width:100%;margin:auto;position:relative}
+.modal-close{position:absolute;top:.9rem;right:.9rem;background:var(--surface2);border:none;border-radius:50%;width:28px;height:28px;color:var(--muted);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{color:var(--text)}
+.modal-cover{width:100%;height:160px;border-radius:8px;margin-bottom:1.1rem;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:800;color:rgba(255,255,255,.9)}
+.modal-cover img{width:100%;height:100%;object-fit:cover}
+.modal h2{font-size:1.25rem;margin-bottom:.3rem}
+.modal .meta{color:var(--muted);font-size:.82rem;margin-bottom:.65rem}
+.modal .desc{line-height:1.6;font-size:.88rem;color:var(--text);margin-bottom:1.1rem}
 
-    /* ── RATINGS & REVIEWS ── */
-    .rating-section { border-top: 1px solid var(--border); padding-top: 1.25rem; margin-top: 0.5rem; }
-    .rating-section h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem; }
-    .avg-rating { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; background: var(--surface2); border-radius: 8px; padding: 0.75rem 1rem; }
-    .avg-big { font-size: 2rem; font-weight: 800; color: var(--star); }
-    .stars-display { color: var(--star); font-size: 1.1rem; letter-spacing: 2px; }
-    .avg-sub { font-size: 0.8rem; color: var(--muted); }
+/* MODAL ACTIONS */
+.modal-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem;align-items:center}
+.btn{padding:.42rem .9rem;border-radius:7px;border:none;cursor:pointer;font-size:.82rem;transition:opacity .15s;white-space:nowrap}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn-outline:hover,.btn-accent:hover,.btn-primary:hover{opacity:.82}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-saved{border-color:var(--accent2);color:var(--accent2)}
+.progress-picker{display:flex;gap:.35rem;flex-wrap:wrap}
+.ppick{padding:.3rem .7rem;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:.75rem;transition:all .15s}
+.ppick:hover{border-color:var(--text);color:var(--text)}
+.ppick.active-want_to{background:rgba(56,189,248,.15);border-color:var(--blue);color:var(--blue)}
+.ppick.active-in_progress{background:rgba(251,146,60,.15);border-color:var(--orange);color:var(--orange)}
+.ppick.active-completed{background:rgba(34,197,94,.15);border-color:var(--green);color:var(--green)}
+.ppick-clear{color:var(--muted);border-color:transparent;font-size:.7rem}
+.ppick-clear:hover{border-color:var(--red);color:var(--red)}
 
-    .review-form { background: var(--surface2); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
-    .review-form p { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.6rem; }
-    .star-picker { display: flex; gap: 0.3rem; margin-bottom: 0.75rem; }
-    .star-picker span { font-size: 1.5rem; cursor: pointer; color: var(--border); transition: color 0.1s; }
-    .star-picker span.lit { color: var(--star); }
-    .review-input { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); padding: 0.6rem 0.75rem; font-size: 0.85rem; resize: vertical; min-height: 70px; outline: none; font-family: inherit; }
-    .review-input:focus { border-color: var(--accent); }
-    .review-submit { margin-top: 0.5rem; background: var(--accent); border: none; border-radius: 6px; color: white; padding: 0.45rem 1rem; cursor: pointer; font-size: 0.85rem; }
-    .review-submit:hover { opacity: 0.88; }
-    .login-hint { font-size: 0.8rem; color: var(--muted); text-align: center; margin-bottom: 0.75rem; }
-    .login-hint a { color: var(--accent); cursor: pointer; }
+/* RATINGS */
+.rating-section{border-top:1px solid var(--border);padding-top:1.1rem;margin-top:.5rem}
+.rating-section h3{font-size:.9rem;font-weight:600;margin-bottom:.7rem}
+.avg-block{display:flex;align-items:center;gap:.75rem;background:var(--surface2);border-radius:8px;padding:.65rem 1rem;margin-bottom:.85rem}
+.avg-big{font-size:1.8rem;font-weight:800;color:var(--star)}
+.avg-stars{color:var(--star);font-size:1rem;letter-spacing:2px}
+.avg-sub{font-size:.75rem;color:var(--muted);margin-top:.1rem}
+.review-form{background:var(--surface2);border-radius:8px;padding:.9rem;margin-bottom:.85rem}
+.review-form label{font-size:.78rem;color:var(--muted);display:block;margin-bottom:.5rem}
+.star-picker{display:flex;gap:.25rem;margin-bottom:.6rem}
+.star-picker span{font-size:1.4rem;cursor:pointer;color:var(--border);transition:color .1s;line-height:1}
+.star-picker span.lit{color:var(--star)}
+.review-input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:.55rem .7rem;font-size:.82rem;resize:vertical;min-height:64px;outline:none;font-family:inherit}
+.review-input:focus{border-color:var(--accent)}
+.review-submit{margin-top:.45rem;background:var(--accent);border:none;border-radius:6px;color:#fff;padding:.4rem .9rem;cursor:pointer;font-size:.82rem}
+.review-submit:hover{opacity:.88}
+.login-hint{font-size:.78rem;color:var(--muted);text-align:center;margin-bottom:.75rem}
+.login-hint a{color:var(--accent);cursor:pointer;text-decoration:underline}
+.reviews-list{display:flex;flex-direction:column;gap:.65rem}
+.review-item{background:var(--surface2);border-radius:8px;padding:.75rem}
+.review-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem}
+.review-user{font-size:.8rem;font-weight:600}
+.review-stars{color:var(--star);font-size:.8rem}
+.review-text{font-size:.8rem;color:var(--muted);line-height:1.5}
+.review-date{font-size:.7rem;color:var(--muted);margin-top:.25rem}
+.no-reviews{text-align:center;padding:.9rem;color:var(--muted);font-size:.8rem}
 
-    .reviews-list { display: flex; flex-direction: column; gap: 0.75rem; }
-    .review-item { background: var(--surface2); border-radius: 8px; padding: 0.85rem; }
-    .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
-    .review-user { font-size: 0.82rem; font-weight: 600; }
-    .review-stars { color: var(--star); font-size: 0.85rem; }
-    .review-text { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
-    .review-date { font-size: 0.72rem; color: var(--muted); margin-top: 0.3rem; }
-    .no-reviews { text-align: center; padding: 1rem; color: var(--muted); font-size: 0.82rem; }
+/* AUTH */
+.auth-wrap{max-width:400px;margin:0 auto;padding:.5rem}
+.auth-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem}
+.auth-tabs{display:flex;gap:.45rem;margin-bottom:1.1rem}
+.auth-tabs button{flex:1;padding:.45rem;border:none;border-radius:6px;cursor:pointer;font-size:.83rem;transition:all .15s;background:var(--bg);color:var(--muted)}
+.auth-tabs button.active{background:var(--accent);color:#fff}
+.form-group{margin-bottom:.75rem}
+.form-group label{display:block;font-size:.76rem;color:var(--muted);margin-bottom:.28rem}
+.form-group input{width:100%;padding:.52rem .78rem;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:.86rem;outline:none;transition:border-color .15s}
+.form-group input:focus{border-color:var(--accent)}
+.btn-full{width:100%;padding:.58rem;background:var(--accent);border:none;border-radius:6px;color:#fff;font-size:.88rem;cursor:pointer;margin-top:.2rem}
+.btn-full:hover{opacity:.88}
+.auth-msg{margin-top:.7rem;font-size:.8rem;text-align:center}
+.auth-msg.ok{color:#4ade80}.auth-msg.err{color:#f87171}
+.logged-in-card{text-align:center;padding:2.5rem 1rem}
+.user-avatar-lg{width:68px;height:68px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:700;color:#fff;margin:0 auto 1rem}
+.logged-in-card h2{margin-bottom:.35rem}
+.logged-in-card p{color:var(--muted);font-size:.86rem;margin-bottom:1.25rem}
+.btn-signout{padding:.45rem 1.4rem;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--muted);cursor:pointer;font-size:.82rem}
+.btn-signout:hover{border-color:var(--red);color:var(--red)}
 
-    /* ── AUTH ── */
-    .auth-wrap { max-width: 400px; margin: 0 auto; padding: 1rem; }
-    .auth-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; }
-    .auth-card h2 { font-size: 1.2rem; margin-bottom: 1rem; }
-    .auth-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; }
-    .auth-tabs button { flex: 1; padding: 0.5rem; border: none; border-radius: 6px; cursor: pointer; font-size: 0.85rem; transition: all 0.15s; background: var(--bg); color: var(--muted); }
-    .auth-tabs button.active { background: var(--accent); color: white; }
-    .form-group { margin-bottom: 0.8rem; }
-    .form-group label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.3rem; }
-    .form-group input { width: 100%; padding: 0.55rem 0.8rem; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-size: 0.88rem; outline: none; transition: border-color 0.15s; }
-    .form-group input:focus { border-color: var(--accent); }
-    .btn-full { width: 100%; padding: 0.6rem; background: var(--accent); border: none; border-radius: 6px; color: white; font-size: 0.9rem; cursor: pointer; margin-top: 0.25rem; }
-    .btn-full:hover { opacity: 0.88; }
-    .auth-msg { margin-top: 0.75rem; font-size: 0.82rem; text-align: center; }
-    .auth-msg.ok { color: #4ade80; }
-    .auth-msg.err { color: #f87171; }
-    .logged-in-card { text-align: center; padding: 3rem 1rem; }
-    .logged-in-card .avatar { width: 72px; height: 72px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 700; color: white; margin: 0 auto 1rem; }
-    .logged-in-card h2 { margin-bottom: 0.4rem; }
-    .logged-in-card p { color: var(--muted); font-size: 0.88rem; margin-bottom: 1.5rem; }
-    .btn-signout { padding: 0.5rem 1.5rem; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; font-size: 0.85rem; }
-    .btn-signout:hover { border-color: var(--red); color: var(--red); }
+/* LIBRARY */
+.lib-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.lib-tab{padding:.35rem .8rem;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--muted);cursor:pointer;font-size:.78rem;transition:all .15s}
+.lib-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.lib-count{display:inline-block;background:var(--surface2);border-radius:10px;padding:0 .4rem;font-size:.68rem;margin-left:.3rem;vertical-align:middle}
 
-    /* ── LIBRARY ── */
-    .library-section { margin-bottom: 2rem; }
-    .library-section h3 { font-size: 1rem; color: var(--muted); margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
-    .library-empty { text-align: center; padding: 3rem 1rem; }
-    .library-empty .icon { font-size: 3rem; margin-bottom: 0.75rem; }
-    .library-empty p { color: var(--muted); font-size: 0.9rem; }
-    .library-empty a { color: var(--accent); cursor: pointer; }
-  </style>
+/* PROFILE */
+.profile-grid{display:grid;grid-template-columns:280px 1fr;gap:1.5rem;align-items:start}
+@media(max-width:700px){.profile-grid{grid-template-columns:1fr}}
+.profile-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;text-align:center;margin-bottom:1.25rem}
+.profile-avatar{width:72px;height:72px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.9rem;font-weight:700;color:#fff;margin:0 auto .9rem}
+.profile-username{font-size:1.15rem;font-weight:700;margin-bottom:.2rem}
+.profile-email{font-size:.78rem;color:var(--muted);margin-bottom:.5rem}
+.profile-joined{font-size:.72rem;color:var(--muted)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1.25rem}
+.stat-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.7rem .5rem;text-align:center}
+.stat-box .n{font-size:1.4rem;font-weight:700}
+.stat-box .l{font-size:.68rem;color:var(--muted);margin-top:.1rem;line-height:1.2}
+.section-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.25rem;margin-bottom:1rem}
+.section-card h3{font-size:.9rem;font-weight:600;margin-bottom:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-size:.72rem}
+.genre-bar{display:flex;align-items:center;gap:.65rem;margin-bottom:.55rem}
+.genre-bar-label{font-size:.8rem;width:140px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.genre-bar-track{flex:1;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.genre-bar-fill{height:100%;border-radius:3px;background:var(--accent)}
+.genre-bar-count{font-size:.72rem;color:var(--muted);width:24px;text-align:right;flex-shrink:0}
+.activity-feed{display:flex;flex-direction:column;gap:.5rem}
+.activity-item{display:flex;gap:.75rem;align-items:flex-start;padding:.5rem .75rem;background:var(--surface2);border-radius:8px}
+.act-icon{font-size:1rem;flex-shrink:0;margin-top:.05rem}
+.act-body{flex:1;min-width:0}
+.act-title{font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act-detail{font-size:.74rem;color:var(--muted)}
+.act-time{font-size:.68rem;color:var(--muted);flex-shrink:0;margin-top:.2rem}
+.no-activity{text-align:center;padding:1.5rem;color:var(--muted);font-size:.85rem}
+.profile-placeholder{text-align:center;padding:3rem 1rem}
+.profile-placeholder .icon{font-size:3rem;margin-bottom:.75rem}
+.profile-placeholder p{color:var(--muted);font-size:.9rem}
+.profile-placeholder a{color:var(--accent);cursor:pointer}
+</style>
 </head>
 <body>
 <header>
@@ -150,6 +194,7 @@
     <button onclick="showTab('books',this)">Books</button>
     <button onclick="showTab('movies',this)">Movies</button>
     <button onclick="showTab('library',this)">Library</button>
+    <button onclick="showTab('profile',this)">Profile</button>
     <button onclick="showTab('account',this)">Account</button>
   </nav>
   <div class="search-bar">
@@ -159,97 +204,132 @@
 </header>
 
 <main>
-  <!-- HOME -->
-  <div id="tab-home" class="tab-content active">
-    <div class="hero">
-      <h1>Your <em>library</em>, everywhere.</h1>
-      <p>Discover books and movies. Rate, review, and save your favourites.</p>
-      <div class="stats">
-        <div class="stat"><div class="num" id="stat-books">—</div><div class="label">Books</div></div>
-        <div class="stat"><div class="num" id="stat-movies">—</div><div class="label">Movies</div></div>
-      </div>
-    </div>
-    <div class="section-header"><h2>📚 Featured Books</h2></div>
-    <div class="grid" id="home-books"></div>
-    <div class="section-header"><h2>🎬 Featured Movies</h2></div>
-    <div class="grid" id="home-movies"></div>
-  </div>
-
-  <!-- BOOKS -->
-  <div id="tab-books" class="tab-content">
-    <div class="section-header"><h2>All Books</h2></div>
-    <div class="genre-filters" id="book-genre-filters"></div>
-    <div class="grid" id="all-books"></div>
-  </div>
-
-  <!-- MOVIES -->
-  <div id="tab-movies" class="tab-content">
-    <div class="section-header"><h2>All Movies</h2></div>
-    <div class="genre-filters" id="movie-genre-filters"></div>
-    <div class="grid" id="all-movies"></div>
-  </div>
-
-  <!-- LIBRARY -->
-  <div id="tab-library" class="tab-content">
-    <div id="library-logged-out" class="library-empty">
-      <div class="icon">📚</div>
-      <p>Sign in to save books and movies to your personal library.</p>
-      <p style="margin-top:0.5rem"><a onclick="showTab('account', document.querySelector('nav button:nth-child(5)'))">Go to Account →</a></p>
-    </div>
-    <div id="library-content" style="display:none">
-      <div class="library-section">
-        <h3>📚 Saved Books <span id="lib-book-count" style="font-size:0.78rem; background:var(--surface2); padding:0.15rem 0.5rem; border-radius:20px;"></span></h3>
-        <div class="grid" id="lib-books"></div>
-      </div>
-      <div class="library-section">
-        <h3>🎬 Saved Movies <span id="lib-movie-count" style="font-size:0.78rem; background:var(--surface2); padding:0.15rem 0.5rem; border-radius:20px;"></span></h3>
-        <div class="grid" id="lib-movies"></div>
-      </div>
+<!-- HOME -->
+<div id="tab-home" class="tab-content active">
+  <div class="hero">
+    <h1>Your <em>library</em>, everywhere.</h1>
+    <p>Discover books and movies. Rate, review, track your progress.</p>
+    <div class="stats">
+      <div class="stat"><div class="num" id="stat-books">—</div><div class="label">Books</div></div>
+      <div class="stat"><div class="num" id="stat-movies">—</div><div class="label">Movies</div></div>
+      <div class="stat"><div class="num" id="stat-completed">—</div><div class="label">Completed</div></div>
+      <div class="stat"><div class="num" id="stat-reviews">—</div><div class="label">Reviews</div></div>
     </div>
   </div>
+  <div class="section-header"><h2>📚 Featured Books</h2></div>
+  <div class="grid" id="home-books"></div>
+  <div class="section-header"><h2>🎬 Featured Movies</h2></div>
+  <div class="grid" id="home-movies"></div>
+</div>
 
-  <!-- SEARCH -->
-  <div id="tab-search" class="tab-content">
-    <div class="section-header"><h2 id="search-title">Search Results</h2></div>
-    <div style="margin-bottom:1.5rem">
-      <div class="section-header" style="margin-bottom:0.75rem"><h3 style="font-size:0.95rem; color:var(--muted)">Books</h3></div>
-      <div class="grid" id="search-books"></div>
+<!-- BOOKS -->
+<div id="tab-books" class="tab-content">
+  <div class="section-header"><h2>All Books</h2></div>
+  <div class="genre-filters" id="book-genre-filters"></div>
+  <div class="grid" id="all-books"></div>
+</div>
+
+<!-- MOVIES -->
+<div id="tab-movies" class="tab-content">
+  <div class="section-header"><h2>All Movies</h2></div>
+  <div class="genre-filters" id="movie-genre-filters"></div>
+  <div class="grid" id="all-movies"></div>
+</div>
+
+<!-- LIBRARY -->
+<div id="tab-library" class="tab-content">
+  <div id="lib-authed">
+    <div class="section-header"><h2>My Library</h2></div>
+    <div class="lib-tabs">
+      <button class="lib-tab active" onclick="switchLibTab('all',this)">All <span class="lib-count" id="lc-all">0</span></button>
+      <button class="lib-tab" onclick="switchLibTab('in_progress',this)">In Progress <span class="lib-count" id="lc-in_progress">0</span></button>
+      <button class="lib-tab" onclick="switchLibTab('want_to',this)">Want to <span class="lib-count" id="lc-want_to">0</span></button>
+      <button class="lib-tab" onclick="switchLibTab('completed',this)">Completed <span class="lib-count" id="lc-completed">0</span></button>
+      <button class="lib-tab" onclick="switchLibTab('saved',this)">Saved <span class="lib-count" id="lc-saved">0</span></button>
     </div>
-    <div>
-      <div class="section-header" style="margin-bottom:0.75rem"><h3 style="font-size:0.95rem; color:var(--muted)">Movies</h3></div>
-      <div class="grid" id="search-movies"></div>
-    </div>
+    <div class="grid" id="lib-grid"></div>
   </div>
+  <div id="lib-unauthed" style="display:none" class="empty">
+    <div style="font-size:3rem;margin-bottom:.75rem">📚</div>
+    <p>Sign in to track your reading and watching progress.</p>
+    <p style="margin-top:.5rem"><a style="color:var(--accent);cursor:pointer" onclick="showTabByName('account')">Go to Account →</a></p>
+  </div>
+</div>
 
-  <!-- ACCOUNT -->
-  <div id="tab-account" class="tab-content">
-    <div class="auth-wrap" id="auth-logged-out">
-      <div class="auth-card">
-        <div class="auth-tabs">
-          <button class="active" id="tab-login-btn" onclick="switchAuthTab('login')">Sign In</button>
-          <button id="tab-reg-btn" onclick="switchAuthTab('register')">Register</button>
+<!-- SEARCH -->
+<div id="tab-search" class="tab-content">
+  <div class="section-header"><h2 id="search-title">Search Results</h2></div>
+  <div style="margin-bottom:1.5rem">
+    <h3 style="font-size:.88rem;color:var(--muted);margin-bottom:.7rem">Books</h3>
+    <div class="grid" id="search-books"></div>
+  </div>
+  <div>
+    <h3 style="font-size:.88rem;color:var(--muted);margin-bottom:.7rem">Movies</h3>
+    <div class="grid" id="search-movies"></div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div id="tab-profile" class="tab-content">
+  <div id="profile-unauthed" class="profile-placeholder">
+    <div class="icon">👤</div>
+    <p>Sign in to see your profile and stats.</p>
+    <p style="margin-top:.5rem"><a onclick="showTabByName('account')">Go to Account →</a></p>
+  </div>
+  <div id="profile-content" style="display:none">
+    <div class="profile-grid">
+      <div>
+        <div class="profile-card">
+          <div class="profile-avatar" id="pa"></div>
+          <div class="profile-username" id="pu"></div>
+          <div class="profile-email" id="pe"></div>
+          <div class="profile-joined" id="pj"></div>
         </div>
-        <div id="login-form">
-          <div class="form-group"><label>Email</label><input id="login-email" type="email" placeholder="you@example.com" /></div>
-          <div class="form-group"><label>Password</label><input id="login-pw" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')login()" /></div>
-          <button class="btn-full" onclick="login()">Sign In</button>
+        <div class="stats-grid" id="profile-stats"></div>
+      </div>
+      <div>
+        <div class="section-card" id="genres-card">
+          <h3>Favourite Genres</h3>
+          <div id="genre-bars"></div>
         </div>
-        <div id="register-form" style="display:none">
-          <div class="form-group"><label>Username</label><input id="reg-username" type="text" placeholder="your_username" /></div>
-          <div class="form-group"><label>Email</label><input id="reg-email" type="email" placeholder="you@example.com" /></div>
-          <div class="form-group"><label>Password</label><input id="reg-pw" type="password" placeholder="min. 6 characters" onkeydown="if(event.key==='Enter')register()" /></div>
-          <button class="btn-full" onclick="register()">Create Account</button>
+        <div class="section-card">
+          <h3>Recent Activity</h3>
+          <div class="activity-feed" id="activity-feed"></div>
         </div>
-        <div class="auth-msg" id="auth-msg"></div>
       </div>
     </div>
-    <div id="auth-logged-in" class="logged-in-card" style="display:none">
-      <div class="avatar" id="user-avatar"></div>
-      <h2 id="welcome-name"></h2>
-      <p id="welcome-email"></p>
-      <button class="btn-signout" onclick="logout()">Sign Out</button>
+  </div>
+</div>
+
+<!-- ACCOUNT -->
+<div id="tab-account" class="tab-content">
+  <div class="auth-wrap" id="auth-logged-out">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="active" id="tab-login-btn" onclick="switchAuthTab('login')">Sign In</button>
+        <button id="tab-reg-btn" onclick="switchAuthTab('register')">Register</button>
+      </div>
+      <div id="login-form">
+        <div class="form-group"><label>Email</label><input id="login-email" type="email" placeholder="you@example.com" /></div>
+        <div class="form-group"><label>Password</label><input id="login-pw" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')login()" /></div>
+        <button class="btn-full" onclick="login()">Sign In</button>
+      </div>
+      <div id="register-form" style="display:none">
+        <div class="form-group"><label>Username</label><input id="reg-username" type="text" placeholder="your_username" /></div>
+        <div class="form-group"><label>Email</label><input id="reg-email" type="email" placeholder="you@example.com" /></div>
+        <div class="form-group"><label>Password</label><input id="reg-pw" type="password" placeholder="min. 6 characters" onkeydown="if(event.key==='Enter')register()" /></div>
+        <button class="btn-full" onclick="register()">Create Account</button>
+      </div>
+      <div class="auth-msg" id="auth-msg"></div>
     </div>
   </div>
+  <div id="auth-logged-in" class="logged-in-card" style="display:none">
+    <div class="user-avatar-lg" id="user-avatar-letter"></div>
+    <h2 id="welcome-name"></h2>
+    <p id="welcome-email"></p>
+    <button class="btn-signout" onclick="logout()">Sign Out</button>
+  </div>
+</div>
 </main>
 
 <!-- MODAL -->
@@ -262,16 +342,18 @@
     <p class="desc" id="modal-desc"></p>
     <div class="modal-actions">
       <button class="btn btn-outline" id="modal-save-btn" onclick="toggleSave()">♡ Save</button>
+      <div class="progress-picker" id="progress-picker">
+        <button class="ppick" data-s="want_to" onclick="setProgress('want_to')">Want to</button>
+        <button class="ppick" data-s="in_progress" onclick="setProgress('in_progress')">In Progress</button>
+        <button class="ppick" data-s="completed" onclick="setProgress('completed')">Completed</button>
+        <button class="ppick ppick-clear" onclick="clearProgress()">✕ Clear</button>
+      </div>
     </div>
-    <!-- Ratings & Reviews -->
     <div class="rating-section">
       <h3>Ratings &amp; Reviews</h3>
-      <div class="avg-rating" id="modal-avg" style="display:none">
+      <div class="avg-block" id="modal-avg" style="display:none">
         <div class="avg-big" id="avg-num"></div>
-        <div>
-          <div class="stars-display" id="avg-stars"></div>
-          <div class="avg-sub" id="avg-sub"></div>
-        </div>
+        <div><div class="avg-stars" id="avg-stars"></div><div class="avg-sub" id="avg-sub"></div></div>
       </div>
       <div id="review-form-area"></div>
       <div class="reviews-list" id="reviews-list"></div>
@@ -281,356 +363,551 @@
 
 <script>
 const BASE = '/api';
-let currentUser = JSON.parse(localStorage.getItem('bib_user') || 'null');
-let token = localStorage.getItem('bib_token') || '';
-let allBooks = [], allMovies = [], librarySet = new Set();
-let modalItem = null, modalType = null;
-let selectedRating = 0;
-let activeBookGenre = 'All', activeMovieGenre = 'All';
-let allRatings = {}; // "book:1" -> avg
+let currentUser = JSON.parse(localStorage.getItem('bib_user')||'null');
+let token = localStorage.getItem('bib_token')||'';
+let allBooks=[], allMovies=[];
+let librarySet=new Set(), progressMap=new Map(), allRatings={};
+let modalItem=null, modalType=null, selectedRating=0;
+let activeBookGenre='All', activeMovieGenre='All';
+let libItems=[], activeLibTab='all';
 
-function authHeaders() {
-  return token ? { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` } : { 'Content-Type': 'application/json' };
+function auth(extra={}) {
+  const h = {'Content-Type':'application/json',...extra};
+  if (token) h['Authorization'] = `Bearer ${token}`;
+  return h;
+}
+function libKey(t,id){return `${t}:${id}`}
+
+function initials(title){
+  return title.split(' ').filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
 }
 
-function libKey(type, id) { return `${type}:${id}`; }
-
-function initials(title) {
-  return title.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+function coverHtml(item) {
+  if (item.cover_url) {
+    return `<img src="${item.cover_url}" alt="${item.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><span class="initials" style="display:none;position:absolute">${initials(item.title)}</span>`;
+  }
+  return `<span class="initials">${initials(item.title)}</span>`;
 }
 
-function starsHtml(avg, size = '0.85rem') {
-  if (avg == null) return '';
-  const full = Math.floor(avg), half = avg - full >= 0.5;
-  let s = '';
-  for (let i = 0; i < 5; i++) s += i < full ? '★' : (i === full && half ? '½' : '☆');
+function statusBadge(key) {
+  const s = progressMap.get(key);
+  if (!s) return '';
+  const labels = {want_to:'Want to',in_progress:'In Progress',completed:'Completed'};
+  return `<span class="card-status status-${s}">${labels[s]||s}</span>`;
+}
+
+function starsStr(avg, size='0.82rem') {
+  if (avg==null) return '';
+  const full=Math.floor(avg), half=avg-full>=0.5;
+  let s='';
+  for(let i=0;i<5;i++) s += i<full ? '★' : (i===full&&half ? '½' : '☆');
   return `<span style="color:var(--star);font-size:${size}">${s}</span>`;
 }
 
 function card(item, type) {
-  const sub = type === 'book' ? item.author : item.director;
+  const sub = type==='book' ? item.author : item.director;
   const key = libKey(type, item.id);
   const saved = librarySet.has(key);
   const avg = allRatings[key];
-  const ratingHtml = avg ? `<div class="card-rating">${starsHtml(avg)} <span style="color:var(--muted)">${avg.toFixed(1)}</span></div>` : '';
-  const saveIcon = saved ? '♥' : '♡';
-  const saveCls = saved ? 'save-btn saved' : 'save-btn';
-  return `<div class="card" onclick='openModal(${JSON.stringify(item).replace(/'/g,"&#39;")}, "${type}")'>
-    <button class="${saveCls}" id="save-${key}" onclick='event.stopPropagation();quickSave("${type}",${item.id})'>${saveIcon}</button>
-    <div class="card-cover" style="background:${item.cover_color}">${initials(item.title)}</div>
+  const itemJson = JSON.stringify(item).replace(/"/g,'&quot;');
+  return `<div class="card" onclick="openModal('${type}',${item.id})">
+    <button class="save-btn${saved?' saved':''}" id="save-${key.replace(':','-')}"
+      onclick="event.stopPropagation();quickSave('${type}',${item.id})">${saved?'♥':'♡'}</button>
+    <div class="card-cover" style="background:${item.cover_color}">${coverHtml(item)}</div>
     <div class="card-body">
       <div class="card-title">${item.title}</div>
       <div class="card-sub">${sub} · ${item.year}</div>
       <span class="card-genre">${item.genre}</span>
-      ${ratingHtml}
+      <div class="card-bottom">
+        ${avg ? `<div class="card-rating">${starsStr(avg)} ${avg.toFixed(1)}</div>` : '<div></div>'}
+        ${statusBadge(key)}
+      </div>
     </div>
   </div>`;
 }
 
 function renderGrid(id, items, type) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.innerHTML = items.length ? items.map(i => card(i, type)).join('') : '<p class="empty">Nothing here.</p>';
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.innerHTML = items.length ? items.map(i=>card(i,type)).join('') : '<p class="empty">Nothing here yet.</p>';
 }
 
 function uniqueGenres(items) {
-  return ['All', ...new Set(items.map(i => i.genre)).values()];
+  return ['All',...new Set(items.map(i=>i.genre))];
 }
 
-function renderGenreFilters(containerId, genres, active, onSelect) {
-  const el = document.getElementById(containerId);
-  if (!el) return;
-  el.innerHTML = genres.map(g =>
-    `<span class="genre-chip${g === active ? ' active' : ''}" onclick="(${onSelect.toString()})('${g}')">${g}</span>`
+function renderGenreFilters(cid, genres, active, fn) {
+  const el=document.getElementById(cid); if(!el) return;
+  el.innerHTML = genres.map(g=>
+    `<span class="chip${g===active?' active':''}" onclick="${fn}('${g.replace(/'/g,"\\'")}')">  ${g}</span>`
   ).join('');
 }
 
-function filterAndRenderBooks(genre) {
-  activeBookGenre = genre;
-  const filtered = genre === 'All' ? allBooks : allBooks.filter(b => b.genre === genre);
+function filterBooks(genre) {
+  activeBookGenre=genre;
+  const filtered = genre==='All' ? allBooks : allBooks.filter(b=>b.genre===genre);
   renderGrid('all-books', filtered, 'book');
-  renderGenreFilters('book-genre-filters', uniqueGenres(allBooks), genre, filterAndRenderBooks);
+  renderGenreFilters('book-genre-filters', uniqueGenres(allBooks), genre, 'filterBooks');
 }
 
-function filterAndRenderMovies(genre) {
-  activeMovieGenre = genre;
-  const filtered = genre === 'All' ? allMovies : allMovies.filter(m => m.genre === genre);
+function filterMovies(genre) {
+  activeMovieGenre=genre;
+  const filtered = genre==='All' ? allMovies : allMovies.filter(m=>m.genre===genre);
   renderGrid('all-movies', filtered, 'movie');
-  renderGenreFilters('movie-genre-filters', uniqueGenres(allMovies), genre, filterAndRenderMovies);
-}
-
-async function loadAllRatings() {
-  // Fetch avg ratings for all items lazily via search-style
-  // We'll collect them as we load books/movies individually
+  renderGenreFilters('movie-genre-filters', uniqueGenres(allMovies), genre, 'filterMovies');
 }
 
 async function loadHome() {
   const [br, mr] = await Promise.all([
-    fetch(`${BASE}/books`).then(r => r.json()),
-    fetch(`${BASE}/movies`).then(r => r.json())
+    fetch(`${BASE}/books`).then(r=>r.json()),
+    fetch(`${BASE}/movies`).then(r=>r.json())
   ]);
-  allBooks = br.books || [];
-  allMovies = mr.movies || [];
+  allBooks = br.books||[];
+  allMovies = mr.movies||[];
   document.getElementById('stat-books').textContent = allBooks.length;
   document.getElementById('stat-movies').textContent = allMovies.length;
-  renderGrid('home-books', allBooks.slice(0, 6), 'book');
-  renderGrid('home-movies', allMovies.slice(0, 6), 'movie');
-  filterAndRenderBooks('All');
-  filterAndRenderMovies('All');
+  renderGrid('home-books', allBooks.slice(0,6), 'book');
+  renderGrid('home-movies', allMovies.slice(0,6), 'movie');
+  filterBooks('All');
+  filterMovies('All');
 }
 
-async function loadLibrary() {
+async function loadUserData() {
+  if (!currentUser) return;
+  const [libData, progData] = await Promise.all([
+    fetch(`${BASE}/library`, {headers:auth()}).then(r=>r.json()),
+    fetch(`${BASE}/progress`, {headers:auth()}).then(r=>r.json())
+  ]);
+  librarySet.clear();
+  (libData.books||[]).forEach(b=>librarySet.add(libKey('book',b.id)));
+  (libData.movies||[]).forEach(m=>librarySet.add(libKey('movie',m.id)));
+  progressMap.clear();
+  (progData.books||[]).forEach(b=>progressMap.set(libKey('book',b.id), b.status));
+  (progData.movies||[]).forEach(m=>progressMap.set(libKey('movie',m.id), m.status));
+
+  // merge for library view
+  const all = [];
+  const libMap = {};
+  (libData.books||[]).forEach(b=>{ libMap[libKey('book',b.id)]={...b,_type:'book',_saved:true}; });
+  (libData.movies||[]).forEach(m=>{ libMap[libKey('movie',m.id)]={...m,_type:'movie',_saved:true}; });
+  progressMap.forEach((status, key) => {
+    if (!libMap[key]) {
+      const [t,id] = key.split(':');
+      const item = t==='book' ? allBooks.find(b=>b.id===+id) : allMovies.find(m=>m.id===+id);
+      if (item) libMap[key] = {...item,_type:t,_saved:false};
+    }
+    if (libMap[key]) libMap[key]._status = status;
+  });
+  libItems = Object.values(libMap);
+  updateLibCounts();
+
+  // Update home stats
+  const completed = [...progressMap.values()].filter(s=>s==='completed').length;
+  document.getElementById('stat-completed').textContent = completed;
+}
+
+function updateLibCounts() {
+  const counts = {all:libItems.length, in_progress:0, want_to:0, completed:0, saved:0};
+  libItems.forEach(i=>{
+    if (i._status) counts[i._status]=(counts[i._status]||0)+1;
+    else counts.saved++;
+  });
+  Object.keys(counts).forEach(k=>{ const el=document.getElementById(`lc-${k}`); if(el) el.textContent=counts[k]; });
+}
+
+function switchLibTab(tab, btn) {
+  activeLibTab=tab;
+  document.querySelectorAll('.lib-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderLibGrid();
+}
+
+function renderLibGrid() {
+  const grid=document.getElementById('lib-grid');
+  if(!grid) return;
+  let items;
+  if (activeLibTab==='all') items=libItems;
+  else if (activeLibTab==='saved') items=libItems.filter(i=>!i._status);
+  else items=libItems.filter(i=>i._status===activeLibTab);
+  if (!items.length) { grid.innerHTML='<p class="empty">Nothing here yet.</p>'; return; }
+  grid.innerHTML = items.map(i=>card(i,i._type)).join('');
+}
+
+async function loadLibraryView() {
   if (!currentUser) {
-    document.getElementById('library-logged-out').style.display = '';
-    document.getElementById('library-content').style.display = 'none';
+    document.getElementById('lib-authed').style.display='none';
+    document.getElementById('lib-unauthed').style.display='';
     return;
   }
-  document.getElementById('library-logged-out').style.display = 'none';
-  document.getElementById('library-content').style.display = '';
-  const data = await fetch(`${BASE}/library`, { headers: authHeaders() }).then(r => r.json());
-  const books = data.books || [], movies = data.movies || [];
-  document.getElementById('lib-book-count').textContent = books.length;
-  document.getElementById('lib-movie-count').textContent = movies.length;
-  renderGrid('lib-books', books, 'book');
-  renderGrid('lib-movies', movies, 'movie');
-  if (!books.length) document.getElementById('lib-books').innerHTML = '<p class="empty">No books saved yet. Browse books and hit ♡ to save them.</p>';
-  if (!movies.length) document.getElementById('lib-movies').innerHTML = '<p class="empty">No movies saved yet. Browse movies and hit ♡ to save them.</p>';
+  document.getElementById('lib-authed').style.display='';
+  document.getElementById('lib-unauthed').style.display='none';
+  await loadUserData();
+  renderLibGrid();
+  refreshAllGrids();
 }
 
 async function doSearch() {
-  const q = document.getElementById('searchInput').value.trim();
-  if (!q) return;
-  const data = await fetch(`${BASE}/search?q=${encodeURIComponent(q)}`).then(r => r.json());
-  document.getElementById('search-title').textContent = `"${q}" — ${data.total} results`;
-  renderGrid('search-books', data.results?.books || [], 'book');
-  renderGrid('search-movies', data.results?.movies || [], 'movie');
-  if (!data.results?.books?.length) document.getElementById('search-books').innerHTML = '<p class="empty">No books found.</p>';
-  if (!data.results?.movies?.length) document.getElementById('search-movies').innerHTML = '<p class="empty">No movies found.</p>';
+  const q=document.getElementById('searchInput').value.trim(); if(!q) return;
+  const data=await fetch(`${BASE}/search?q=${encodeURIComponent(q)}`).then(r=>r.json());
+  document.getElementById('search-title').textContent=`"${q}" — ${data.total} results`;
+  renderGrid('search-books', data.results?.books||[], 'book');
+  renderGrid('search-movies', data.results?.movies||[], 'movie');
+  if(!data.results?.books?.length) document.getElementById('search-books').innerHTML='<p class="empty">No books found.</p>';
+  if(!data.results?.movies?.length) document.getElementById('search-movies').innerHTML='<p class="empty">No movies found.</p>';
   showTabById('search');
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
 }
 
 // ── MODAL ──
-async function openModal(item, type) {
-  modalItem = item; modalType = type;
-  document.getElementById('modal-cover').style.background = item.cover_color;
-  document.getElementById('modal-cover').textContent = initials(item.title);
-  document.getElementById('modal-title').textContent = item.title;
-  const sub = type === 'book' ? `by ${item.author}` : `dir. ${item.director}`;
-  document.getElementById('modal-meta').textContent = `${sub} · ${item.year} · ${item.genre}`;
-  document.getElementById('modal-desc').textContent = item.description || '';
-  updateSaveBtn();
+const itemCache = {};
+
+async function openModal(type, id) {
+  const cacheKey=libKey(type,id);
+  let item = itemCache[cacheKey];
+  if (!item) {
+    const endpoint = type==='book' ? 'books' : 'movies';
+    item = await fetch(`${BASE}/${endpoint}/${id}`).then(r=>r.json());
+    itemCache[cacheKey]=item;
+  }
+  modalItem=item; modalType=type;
+
+  // cover
+  const coverEl=document.getElementById('modal-cover');
+  coverEl.style.background=item.cover_color;
+  if (item.cover_url) {
+    coverEl.innerHTML=`<img src="${item.cover_url}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'" />`;
+  } else {
+    coverEl.innerHTML=`<span>${initials(item.title)}</span>`;
+  }
+
+  document.getElementById('modal-title').textContent=item.title;
+  const sub=type==='book'?`by ${item.author}`:`dir. ${item.director}`;
+  document.getElementById('modal-meta').textContent=`${sub} · ${item.year} · ${item.genre}`;
+  document.getElementById('modal-desc').textContent=item.description||'';
+
+  updateModalSaveBtn();
+  updateModalProgressBtns();
   await loadReviews(item.id, type);
   document.getElementById('modal').classList.add('open');
 }
 
 function closeModal() { document.getElementById('modal').classList.remove('open'); }
 
-function updateSaveBtn() {
-  const key = libKey(modalType, modalItem.id);
-  const saved = librarySet.has(key);
-  const btn = document.getElementById('modal-save-btn');
-  if (btn) { btn.textContent = saved ? '♥ Saved' : '♡ Save'; btn.style.color = saved ? 'var(--accent2)' : ''; btn.style.borderColor = saved ? 'var(--accent2)' : ''; }
+function updateModalSaveBtn() {
+  const key=libKey(modalType,modalItem.id);
+  const saved=librarySet.has(key);
+  const btn=document.getElementById('modal-save-btn');
+  if(btn){btn.textContent=saved?'♥ Saved':'♡ Save'; btn.className=`btn btn-outline${saved?' btn-saved':''}`; }
 }
 
-async function toggleSave() {
-  if (!currentUser) { closeModal(); showTabById('account'); document.querySelectorAll('nav button').forEach((b,i) => i===4 && b.classList.add('active')); return; }
-  const key = libKey(modalType, modalItem.id);
-  if (librarySet.has(key)) {
-    await fetch(`${BASE}/library/${modalType}/${modalItem.id}`, { method: 'DELETE', headers: authHeaders() });
-    librarySet.delete(key);
-  } else {
-    await fetch(`${BASE}/library`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ item_id: modalItem.id, item_type: modalType }) });
-    librarySet.add(key);
-  }
-  updateSaveBtn();
-  refreshSaveBtns(key);
-}
-
-async function quickSave(type, id) {
-  if (!currentUser) { showTabById('account'); document.querySelectorAll('nav button').forEach((b,i) => i===4 && b.classList.add('active')); return; }
-  const key = libKey(type, id);
-  if (librarySet.has(key)) {
-    await fetch(`${BASE}/library/${type}/${id}`, { method: 'DELETE', headers: authHeaders() });
-    librarySet.delete(key);
-  } else {
-    await fetch(`${BASE}/library`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ item_id: id, item_type: type }) });
-    librarySet.add(key);
-  }
-  refreshSaveBtns(key);
-}
-
-function refreshSaveBtns(key) {
-  const saved = librarySet.has(key);
-  document.querySelectorAll(`#save-${CSS.escape(key)}`).forEach(btn => {
-    btn.textContent = saved ? '♥' : '♡';
-    btn.className = saved ? 'save-btn saved' : 'save-btn';
+function updateModalProgressBtns() {
+  const key=libKey(modalType,modalItem.id);
+  const cur=progressMap.get(key)||null;
+  document.querySelectorAll('.ppick[data-s]').forEach(b=>{
+    const s=b.dataset.s;
+    b.className=`ppick${cur===s?' active-'+s:''}`;
   });
 }
 
-async function loadLibrarySet() {
-  if (!currentUser) return;
-  const data = await fetch(`${BASE}/library`, { headers: authHeaders() }).then(r => r.json());
-  librarySet.clear();
-  (data.books || []).forEach(b => librarySet.add(libKey('book', b.id)));
-  (data.movies || []).forEach(m => librarySet.add(libKey('movie', m.id)));
+async function toggleSave() {
+  if(!currentUser){ goToAccount(); return; }
+  const key=libKey(modalType,modalItem.id);
+  if(librarySet.has(key)){
+    await fetch(`${BASE}/library/${modalType}/${modalItem.id}`,{method:'DELETE',headers:auth()});
+    librarySet.delete(key);
+  } else {
+    await fetch(`${BASE}/library`,{method:'POST',headers:auth(),body:JSON.stringify({item_id:modalItem.id,item_type:modalType})});
+    librarySet.add(key);
+  }
+  updateModalSaveBtn(); refreshSaveBtn(libKey(modalType,modalItem.id));
+}
+
+async function quickSave(type,id) {
+  if(!currentUser){ goToAccount(); return; }
+  const key=libKey(type,id);
+  if(librarySet.has(key)){
+    await fetch(`${BASE}/library/${type}/${id}`,{method:'DELETE',headers:auth()});
+    librarySet.delete(key);
+  } else {
+    await fetch(`${BASE}/library`,{method:'POST',headers:auth(),body:JSON.stringify({item_id:id,item_type:type})});
+    librarySet.add(key);
+  }
+  refreshSaveBtn(key);
+}
+
+function refreshSaveBtn(key) {
+  const saved=librarySet.has(key);
+  const sid='save-'+key.replace(':','-');
+  const btn=document.getElementById(sid);
+  if(btn){btn.textContent=saved?'♥':'♡'; btn.className=`save-btn${saved?' saved':''}`; }
+}
+
+async function setProgress(status) {
+  if(!currentUser){ goToAccount(); return; }
+  await fetch(`${BASE}/progress`,{method:'POST',headers:auth(),
+    body:JSON.stringify({item_id:modalItem.id,item_type:modalType,status})});
+  const key=libKey(modalType,modalItem.id);
+  progressMap.set(key,status);
+  updateModalProgressBtns();
+  refreshCardStatus(key);
+}
+
+async function clearProgress() {
+  if(!currentUser){ goToAccount(); return; }
+  await fetch(`${BASE}/progress/${modalType}/${modalItem.id}`,{method:'DELETE',headers:auth()});
+  const key=libKey(modalType,modalItem.id);
+  progressMap.delete(key);
+  updateModalProgressBtns();
+  refreshCardStatus(key);
+}
+
+function refreshCardStatus(key) {
+  // Re-render card status badges across all visible grids
+  document.querySelectorAll('.card').forEach(c=>{
+    const btn=c.querySelector('.save-btn');
+    if(!btn) return;
+    const sid=btn.id.replace('save-','');
+    if(sid.replace('-',':'===key)){
+      const sb=c.querySelector('.card-status');
+      if(sb) sb.outerHTML=statusBadge(key);
+    }
+  });
+  // Simpler: refresh relevant grids
+  refreshAllGrids();
+}
+
+function refreshAllGrids() {
+  renderGrid('home-books', allBooks.slice(0,6), 'book');
+  renderGrid('home-movies', allMovies.slice(0,6), 'movie');
+  filterBooks(activeBookGenre);
+  filterMovies(activeMovieGenre);
 }
 
 // ── REVIEWS ──
 async function loadReviews(itemId, type) {
-  const hdrs = token ? { 'Authorization': `Bearer ${token}` } : {};
-  const data = await fetch(`${BASE}/reviews/${type}/${itemId}`, { headers: hdrs }).then(r => r.json());
+  const hdrs=token?{Authorization:`Bearer ${token}`}:{};
+  const data=await fetch(`${BASE}/reviews/${type}/${itemId}`,{headers:hdrs}).then(r=>r.json());
 
-  // avg
-  const avgEl = document.getElementById('modal-avg');
-  if (data.avg_rating != null) {
-    avgEl.style.display = '';
-    document.getElementById('avg-num').textContent = data.avg_rating.toFixed(1);
-    document.getElementById('avg-stars').innerHTML = starsHtml(data.avg_rating, '1.2rem');
-    document.getElementById('avg-sub').textContent = `${data.total} review${data.total !== 1 ? 's' : ''}`;
-    allRatings[libKey(type, itemId)] = data.avg_rating;
+  const avgEl=document.getElementById('modal-avg');
+  if(data.avg_rating!=null){
+    avgEl.style.display='';
+    document.getElementById('avg-num').textContent=data.avg_rating.toFixed(1);
+    document.getElementById('avg-stars').innerHTML=starsStr(data.avg_rating,'1.1rem');
+    document.getElementById('avg-sub').textContent=`${data.total} review${data.total!==1?'s':''}`;
+    allRatings[libKey(type,itemId)]=data.avg_rating;
+  } else { avgEl.style.display='none'; }
+
+  const formArea=document.getElementById('review-form-area');
+  if(currentUser){
+    const ur=data.user_review;
+    selectedRating=ur?ur.rating:0;
+    formArea.innerHTML=`<div class="review-form">
+      <label>${ur?'Update your review:':'Rate this ${type}:'}</label>
+      <div class="star-picker" id="star-picker">
+        ${[1,2,3,4,5].map(n=>`<span data-v="${n}" onclick="setRating(${n})" class="${n<=selectedRating?'lit':''}" >★</span>`).join('')}
+      </div>
+      <textarea class="review-input" id="review-text" placeholder="What did you think? (optional)">${ur?ur.review_text:''}</textarea>
+      <button class="review-submit" onclick="submitReview(${itemId},'${type}')">${ur?'Update':'Post Review'}</button>
+    </div>`;
   } else {
-    avgEl.style.display = 'none';
+    formArea.innerHTML=`<p class="login-hint"><a onclick="closeModal();goToAccount()">Sign in</a> to rate and review.</p>`;
   }
 
-  // review form
-  const formArea = document.getElementById('review-form-area');
-  if (currentUser) {
-    const ur = data.user_review;
-    selectedRating = ur ? ur.rating : 0;
-    formArea.innerHTML = `
-      <div class="review-form">
-        <p>${ur ? 'Update your review:' : 'Write a review:'}</p>
-        <div class="star-picker" id="star-picker">
-          ${[1,2,3,4,5].map(n => `<span data-v="${n}" onclick="setRating(${n})" class="${n <= selectedRating ? 'lit' : ''}">★</span>`).join('')}
-        </div>
-        <textarea class="review-input" id="review-text" placeholder="What did you think? (optional)">${ur ? ur.review_text : ''}</textarea>
-        <button class="review-submit" onclick="submitReview(${itemId},'${type}')">
-          ${ur ? 'Update Review' : 'Post Review'}
-        </button>
-      </div>`;
-  } else {
-    formArea.innerHTML = `<p class="login-hint">
-      <a onclick="closeModal();showTabById('account');document.querySelectorAll('nav button').forEach((b,i)=>i===4&&b.classList.add('active'))">Sign in</a> to rate and review.
-    </p>`;
-  }
-
-  // list
-  const listEl = document.getElementById('reviews-list');
-  if (data.reviews?.length) {
-    listEl.innerHTML = data.reviews.map(r => `
-      <div class="review-item">
-        <div class="review-header">
-          <span class="review-user">${r.username}</span>
-          <span class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>
-        </div>
-        ${r.review_text ? `<div class="review-text">${r.review_text}</div>` : ''}
-        <div class="review-date">${new Date(r.created_at).toLocaleDateString()}</div>
-      </div>`).join('');
-  } else {
-    listEl.innerHTML = '<p class="no-reviews">No reviews yet. Be the first!</p>';
-  }
+  const listEl=document.getElementById('reviews-list');
+  listEl.innerHTML=data.reviews?.length
+    ? data.reviews.map(r=>`<div class="review-item">
+        <div class="review-header"><span class="review-user">${r.username}</span>
+        <span class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span></div>
+        ${r.review_text?`<div class="review-text">${r.review_text}</div>`:''}
+        <div class="review-date">${new Date(r.created_at+'Z').toLocaleDateString()}</div>
+      </div>`).join('')
+    : '<p class="no-reviews">No reviews yet. Be the first!</p>';
 }
 
 function setRating(n) {
-  selectedRating = n;
-  document.querySelectorAll('#star-picker span').forEach(s => {
-    s.className = parseInt(s.dataset.v) <= n ? 'lit' : '';
-  });
+  selectedRating=n;
+  document.querySelectorAll('#star-picker span').forEach(s=>{ s.className=parseInt(s.dataset.v)<=n?'lit':''; });
 }
 
 async function submitReview(itemId, type) {
-  if (!selectedRating) { alert('Please select a star rating first.'); return; }
-  const text = document.getElementById('review-text').value.trim();
-  const res = await fetch(`${BASE}/reviews`, {
-    method: 'POST', headers: authHeaders(),
-    body: JSON.stringify({ item_id: itemId, item_type: type, rating: selectedRating, review_text: text })
-  });
-  if (res.ok) { await loadReviews(itemId, type); }
+  if(!selectedRating){ alert('Please pick a star rating first.'); return; }
+  const text=document.getElementById('review-text').value.trim();
+  const res=await fetch(`${BASE}/reviews`,{method:'POST',headers:auth(),
+    body:JSON.stringify({item_id:itemId,item_type:type,rating:selectedRating,review_text:text})});
+  if(res.ok) await loadReviews(itemId,type);
+}
+
+// ── PROFILE ──
+async function loadProfile() {
+  if(!currentUser){
+    document.getElementById('profile-unauthed').style.display='';
+    document.getElementById('profile-content').style.display='none';
+    return;
+  }
+  document.getElementById('profile-unauthed').style.display='none';
+  document.getElementById('profile-content').style.display='';
+
+  const data=await fetch(`${BASE}/profile`,{headers:auth()}).then(r=>r.json());
+  const {user,stats,favorite_genres,recent_activity}=data;
+
+  document.getElementById('pa').textContent=user.username[0].toUpperCase();
+  document.getElementById('pu').textContent=user.username;
+  document.getElementById('pe').textContent=user.email;
+  document.getElementById('pj').textContent=`Member since ${new Date(user.created_at+'Z').toLocaleDateString('en-US',{year:'numeric',month:'long'})}`;
+
+  // Stats
+  const sg=document.getElementById('profile-stats');
+  sg.innerHTML=[
+    {n:stats.books_completed,l:'Books\nRead',c:'var(--green)'},
+    {n:stats.movies_completed,l:'Movies\nWatched',c:'var(--green)'},
+    {n:stats.books_in_progress+stats.movies_in_progress,l:'In\nProgress',c:'var(--orange)'},
+    {n:stats.books_want_to+stats.movies_want_to,l:'Want\nto',c:'var(--blue)'},
+    {n:stats.total_reviews,l:'Reviews\nWritten',c:'var(--star)'},
+    {n:stats.total_saved,l:'Items\nSaved',c:'var(--accent)'},
+  ].map(s=>`<div class="stat-box"><div class="n" style="color:${s.c}">${s.n}</div><div class="l">${s.l}</div></div>`).join('');
+
+  // Genres
+  const gb=document.getElementById('genre-bars');
+  if(favorite_genres.length){
+    const max=favorite_genres[0].cnt;
+    gb.innerHTML=favorite_genres.map(g=>`<div class="genre-bar">
+      <div class="genre-bar-label">${g.genre}</div>
+      <div class="genre-bar-track"><div class="genre-bar-fill" style="width:${Math.round(g.cnt/max*100)}%"></div></div>
+      <div class="genre-bar-count">${g.cnt}</div>
+    </div>`).join('');
+  } else {
+    gb.innerHTML='<p style="color:var(--muted);font-size:.82rem">Save or track items to see your favourite genres.</p>';
+  }
+
+  // Activity
+  const af=document.getElementById('activity-feed');
+  if(recent_activity.length){
+    const icons={progress_book:'📖',progress_movie:'🎬',review_book:'⭐',review_movie:'⭐',save_book:'🔖',save_movie:'🔖'};
+    af.innerHTML=recent_activity.map(a=>{
+      const icon=icons[`${a.kind}_${a.item_type}`]||'•';
+      const when=timeAgo(new Date(a.at+'Z'));
+      return `<div class="activity-item">
+        <div class="act-icon">${icon}</div>
+        <div class="act-body">
+          <div class="act-title">${a.title}</div>
+          <div class="act-detail">${a.detail}</div>
+        </div>
+        <div class="act-time">${when}</div>
+      </div>`;
+    }).join('');
+  } else {
+    af.innerHTML='<p class="no-activity">No activity yet. Start saving and tracking!</p>';
+  }
+
+  // Update review count in stats display
+  document.getElementById('stat-reviews').textContent=stats.total_reviews;
+}
+
+function timeAgo(date) {
+  const diff=(Date.now()-date)/1000;
+  if(diff<60) return 'just now';
+  if(diff<3600) return `${Math.floor(diff/60)}m ago`;
+  if(diff<86400) return `${Math.floor(diff/3600)}h ago`;
+  if(diff<2592000) return `${Math.floor(diff/86400)}d ago`;
+  return date.toLocaleDateString();
 }
 
 // ── AUTH ──
 function switchAuthTab(tab) {
-  document.getElementById('login-form').style.display = tab === 'login' ? '' : 'none';
-  document.getElementById('register-form').style.display = tab === 'register' ? '' : 'none';
-  document.getElementById('tab-login-btn').className = tab === 'login' ? 'active' : '';
-  document.getElementById('tab-reg-btn').className = tab === 'register' ? 'active' : '';
-  document.getElementById('auth-msg').textContent = '';
+  document.getElementById('login-form').style.display=tab==='login'?'':'none';
+  document.getElementById('register-form').style.display=tab==='register'?'':'none';
+  document.getElementById('tab-login-btn').className=tab==='login'?'active':'';
+  document.getElementById('tab-reg-btn').className=tab==='register'?'active':'';
+  document.getElementById('auth-msg').textContent='';
 }
 
-function setAuthMsg(msg, ok) {
-  const el = document.getElementById('auth-msg');
-  el.textContent = msg; el.className = 'auth-msg ' + (ok ? 'ok' : 'err');
+function setAuthMsg(msg,ok){
+  const el=document.getElementById('auth-msg');
+  el.textContent=msg; el.className='auth-msg '+(ok?'ok':'err');
 }
 
 async function login() {
-  const email = document.getElementById('login-email').value;
-  const pw = document.getElementById('login-pw').value;
-  const res = await fetch(`${BASE}/auth/login`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({email, password: pw}) });
-  const data = await res.json();
-  if (!res.ok) { setAuthMsg(data.error, false); return; }
-  setSession(data.user, data.token);
-  await loadLibrarySet();
-  updateUserUI();
+  const email=document.getElementById('login-email').value;
+  const pw=document.getElementById('login-pw').value;
+  const res=await fetch(`${BASE}/auth/login`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pw})});
+  const data=await res.json();
+  if(!res.ok){setAuthMsg(data.error,false);return;}
+  setSession(data.user,data.token);
+  await afterLogin();
 }
 
 async function register() {
-  const username = document.getElementById('reg-username').value;
-  const email = document.getElementById('reg-email').value;
-  const pw = document.getElementById('reg-pw').value;
-  const res = await fetch(`${BASE}/auth/register`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({username, email, password: pw}) });
-  const data = await res.json();
-  if (!res.ok) { setAuthMsg(data.error, false); return; }
+  const username=document.getElementById('reg-username').value;
+  const email=document.getElementById('reg-email').value;
+  const pw=document.getElementById('reg-pw').value;
+  const res=await fetch(`${BASE}/auth/register`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,email,password:pw})});
+  const data=await res.json();
+  if(!res.ok){setAuthMsg(data.error,false);return;}
   setAuthMsg('Account created! Welcome.', true);
-  setSession(data.user, data.token);
-  await loadLibrarySet();
-  setTimeout(updateUserUI, 600);
+  setSession(data.user,data.token);
+  setTimeout(afterLogin,600);
 }
 
-function setSession(user, t) {
-  currentUser = user; token = t;
-  localStorage.setItem('bib_user', JSON.stringify(user));
-  localStorage.setItem('bib_token', t);
+function setSession(user,t){ currentUser=user; token=t; localStorage.setItem('bib_user',JSON.stringify(user)); localStorage.setItem('bib_token',t); }
+
+async function afterLogin() {
+  updateUserUI();
+  await loadUserData();
+  refreshAllGrids();
 }
 
 function logout() {
-  currentUser = null; token = '';
-  localStorage.removeItem('bib_user');
-  localStorage.removeItem('bib_token');
-  librarySet.clear();
-  updateUserUI();
-  loadHome();
+  currentUser=null; token=''; librarySet.clear(); progressMap.clear();
+  localStorage.removeItem('bib_user'); localStorage.removeItem('bib_token');
+  updateUserUI(); refreshAllGrids();
+  document.getElementById('stat-completed').textContent='—';
+  document.getElementById('stat-reviews').textContent='—';
 }
 
 function updateUserUI() {
-  const out = document.getElementById('auth-logged-out');
-  const inEl = document.getElementById('auth-logged-in');
-  if (currentUser) {
-    out.style.display = 'none'; inEl.style.display = '';
-    document.getElementById('user-avatar').textContent = currentUser.username[0].toUpperCase();
-    document.getElementById('welcome-name').textContent = currentUser.username;
-    document.getElementById('welcome-email').textContent = currentUser.email;
-  } else {
-    out.style.display = ''; inEl.style.display = 'none';
-  }
-  loadLibrary();
+  const out=document.getElementById('auth-logged-out');
+  const inEl=document.getElementById('auth-logged-in');
+  if(currentUser){
+    out.style.display='none'; inEl.style.display='';
+    document.getElementById('user-avatar-letter').textContent=currentUser.username[0].toUpperCase();
+    document.getElementById('welcome-name').textContent=currentUser.username;
+    document.getElementById('welcome-email').textContent=currentUser.email;
+  } else { out.style.display=''; inEl.style.display='none'; }
+}
+
+function goToAccount() {
+  showTabById('account');
+  document.querySelectorAll('nav button').forEach(b=>{ if(b.textContent==='Account') b.classList.add('active'); else b.classList.remove('active'); });
+}
+
+function showTabByName(name) {
+  showTabById(name);
+  document.querySelectorAll('nav button').forEach(b=>{ b.classList.toggle('active', b.textContent.trim().toLowerCase()===name); });
 }
 
 function showTabById(id) {
-  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-  document.getElementById(`tab-${id}`).classList.add('active');
-  if (id === 'library') loadLibrary();
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.getElementById(`tab-${id}`)?.classList.add('active');
+  if(id==='library') loadLibraryView();
+  if(id==='profile') loadProfile();
 }
 
 function showTab(id, btn) {
   showTabById(id);
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
 }
 
 // ── BOOT ──
-updateUserUI();
-if (currentUser) loadLibrarySet().then(() => loadHome()); else loadHome();
+async function boot() {
+  updateUserUI();
+  await loadHome();
+  if(currentUser) {
+    await loadUserData();
+    refreshAllGrids();
+  }
+}
+boot();
 </script>
 </body>
 </html>

@@ -6,6 +6,8 @@ import moviesRouter from "./movies";
 import searchRouter from "./search";
 import libraryRouter from "./library";
 import reviewsRouter from "./reviews";
+import progressRouter from "./progress";
+import profileRouter from "./profile";
 
 const router: IRouter = Router();
 
@@ -16,5 +18,7 @@ router.use(moviesRouter);
 router.use(searchRouter);
 router.use(libraryRouter);
 router.use(reviewsRouter);
+router.use(progressRouter);
+router.use(profileRouter);
 
 export default router;
