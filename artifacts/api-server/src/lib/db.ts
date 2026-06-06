@@ -37,6 +37,26 @@ db.exec(`
     description TEXT,
     cover_color TEXT NOT NULL DEFAULT '#7c3aed'
   );
+
+  CREATE TABLE IF NOT EXISTS library (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    item_id INTEGER NOT NULL,
+    item_type TEXT NOT NULL CHECK(item_type IN ('book','movie')),
+    saved_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(user_id, item_id, item_type)
+  );
+
+  CREATE TABLE IF NOT EXISTS reviews (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    item_id INTEGER NOT NULL,
+    item_type TEXT NOT NULL CHECK(item_type IN ('book','movie')),
+    rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5),
+    review_text TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(user_id, item_id, item_type)
+  );
 `);
 
 const bookCount = (db.prepare("SELECT COUNT(*) as c FROM books").get() as { c: number }).c;

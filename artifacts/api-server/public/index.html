@@ -6,434 +6,631 @@
   <title>Bibliothèque</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --bg: #0f0f13;
-      --surface: #1a1a24;
-      --border: #2e2e40;
-      --accent: #7c6af7;
-      --accent2: #e96dc0;
-      --text: #e8e8f0;
-      --muted: #8888a8;
-      --radius: 12px;
+      --bg: #0f0f13; --surface: #1a1a24; --surface2: #222232;
+      --border: #2e2e40; --accent: #7c6af7; --accent2: #e96dc0;
+      --text: #e8e8f0; --muted: #8888a8; --radius: 12px;
+      --star: #f59e0b; --green: #22c55e; --red: #ef4444;
     }
+    body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      min-height: 100vh;
-    }
-
-    header {
-      padding: 1.5rem 2rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface);
-    }
-
-    .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.5px; }
+    /* ── HEADER ── */
+    header { padding: 0 2rem; height: 60px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--surface); position: sticky; top: 0; z-index: 50; gap: 1rem; }
+    .logo { font-size: 1.3rem; font-weight: 800; white-space: nowrap; }
     .logo span { color: var(--accent); }
-
-    .search-bar {
-      display: flex; gap: 0.5rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.5rem 0.75rem;
-      width: 320px;
-      align-items: center;
-    }
-    .search-bar input {
-      background: none; border: none; outline: none;
-      color: var(--text); font-size: 0.9rem; flex: 1;
-    }
-    .search-bar input::placeholder { color: var(--muted); }
-    .search-bar button {
-      background: var(--accent); border: none; border-radius: 6px;
-      color: white; padding: 0.3rem 0.75rem; cursor: pointer;
-      font-size: 0.85rem; transition: opacity 0.2s;
-    }
-    .search-bar button:hover { opacity: 0.85; }
-
-    nav { display: flex; gap: 1rem; }
-    nav button {
-      background: none; border: none; color: var(--muted); cursor: pointer;
-      font-size: 0.9rem; padding: 0.4rem 0.75rem; border-radius: 6px;
-      transition: all 0.2s;
-    }
+    nav { display: flex; gap: 0.25rem; }
+    nav button { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 0.85rem; padding: 0.4rem 0.8rem; border-radius: 6px; transition: all 0.15s; white-space: nowrap; }
     nav button.active, nav button:hover { background: var(--accent); color: white; }
+    .search-bar { display: flex; gap: 0.4rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.4rem 0.7rem; align-items: center; min-width: 240px; }
+    .search-bar input { background: none; border: none; outline: none; color: var(--text); font-size: 0.85rem; flex: 1; }
+    .search-bar input::placeholder { color: var(--muted); }
+    .search-bar button { background: var(--accent); border: none; border-radius: 5px; color: white; padding: 0.25rem 0.65rem; cursor: pointer; font-size: 0.8rem; }
 
+    /* ── MAIN ── */
     main { max-width: 1200px; margin: 0 auto; padding: 2rem; }
-
-    .hero {
-      text-align: center; padding: 3rem 1rem 2rem;
-    }
-    .hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 0.75rem; }
-    .hero h1 em { font-style: normal; color: var(--accent); }
-    .hero p { color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem; }
-
-    .stats {
-      display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 2.5rem;
-    }
-    .stat {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1rem 1.5rem; text-align: center;
-      min-width: 120px;
-    }
-    .stat .num { font-size: 2rem; font-weight: 700; color: var(--accent); }
-    .stat .label { color: var(--muted); font-size: 0.8rem; margin-top: 0.2rem; }
-
-    .section-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 1.25rem;
-    }
-    .section-header h2 { font-size: 1.3rem; font-weight: 600; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 1rem;
-      margin-bottom: 3rem;
-    }
-
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden; cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
-
-    .card-cover {
-      height: 120px; display: flex; align-items: center; justify-content: center;
-      font-size: 2rem; font-weight: 800; letter-spacing: -1px; color: rgba(255,255,255,0.9);
-      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
-    }
-    .card-body { padding: 0.85rem; }
-    .card-title { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.25rem; line-height: 1.3; }
-    .card-sub { color: var(--muted); font-size: 0.78rem; }
-    .card-genre {
-      display: inline-block; margin-top: 0.5rem;
-      background: rgba(124,106,247,0.15); color: var(--accent);
-      border-radius: 4px; padding: 0.15rem 0.45rem; font-size: 0.72rem;
-    }
-
-    .search-results { margin-bottom: 3rem; }
-    .search-results h2 { margin-bottom: 1.25rem; font-size: 1.3rem; }
-    .result-section h3 { font-size: 1rem; color: var(--muted); margin-bottom: 0.75rem; }
-
-    .modal-overlay {
-      display: none; position: fixed; inset: 0;
-      background: rgba(0,0,0,0.7); z-index: 100;
-      align-items: center; justify-content: center;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 2rem; max-width: 500px; width: 90%;
-      position: relative;
-    }
-    .modal h2 { font-size: 1.4rem; margin-bottom: 0.5rem; }
-    .modal .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
-    .modal .desc { line-height: 1.6; color: var(--text); }
-    .modal-close {
-      position: absolute; top: 1rem; right: 1rem;
-      background: none; border: none; color: var(--muted); cursor: pointer;
-      font-size: 1.4rem; line-height: 1;
-    }
-    .modal-close:hover { color: var(--text); }
-    .modal-cover {
-      width: 100%; height: 140px; border-radius: 8px; margin-bottom: 1.25rem;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 3rem; font-weight: 800; color: rgba(255,255,255,0.9);
-    }
-
-    .auth-section {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1.5rem; max-width: 400px; margin: 0 auto 2rem;
-    }
-    .auth-section h2 { margin-bottom: 1rem; font-size: 1.2rem; }
-    .auth-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
-    .auth-tabs button {
-      flex: 1; padding: 0.5rem; border: none; border-radius: 6px;
-      cursor: pointer; font-size: 0.9rem; transition: all 0.2s;
-      background: var(--bg); color: var(--muted);
-    }
-    .auth-tabs button.active { background: var(--accent); color: white; }
-    .form-group { margin-bottom: 0.75rem; }
-    .form-group label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; }
-    .form-group input {
-      width: 100%; padding: 0.6rem 0.85rem;
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 6px; color: var(--text); font-size: 0.9rem; outline: none;
-      transition: border-color 0.2s;
-    }
-    .form-group input:focus { border-color: var(--accent); }
-    .btn-primary {
-      width: 100%; padding: 0.65rem; background: var(--accent);
-      border: none; border-radius: 6px; color: white; font-size: 0.95rem;
-      cursor: pointer; margin-top: 0.5rem; transition: opacity 0.2s;
-    }
-    .btn-primary:hover { opacity: 0.88; }
-    .auth-msg { margin-top: 0.75rem; font-size: 0.85rem; text-align: center; }
-    .auth-msg.success { color: #4ade80; }
-    .auth-msg.error { color: #f87171; }
-
-    .user-badge {
-      background: rgba(124,106,247,0.15); border: 1px solid var(--accent);
-      border-radius: 8px; padding: 0.4rem 0.9rem;
-      color: var(--accent); font-size: 0.85rem;
-    }
-
-    .empty { text-align: center; padding: 3rem; color: var(--muted); }
-
     .tab-content { display: none; }
     .tab-content.active { display: block; }
+
+    /* ── HERO ── */
+    .hero { text-align: center; padding: 2.5rem 1rem 1.5rem; }
+    .hero h1 { font-size: 2.6rem; font-weight: 800; margin-bottom: 0.6rem; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 1rem; margin-bottom: 1.5rem; }
+    .stats { display: flex; gap: 1rem; justify-content: center; margin-bottom: 2rem; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.85rem 1.25rem; text-align: center; }
+    .stat .num { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .stat .label { color: var(--muted); font-size: 0.75rem; margin-top: 0.1rem; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .section-header h2 { font-size: 1.15rem; font-weight: 600; }
+
+    /* ── GENRE FILTERS ── */
+    .genre-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .genre-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 0.3rem 0.85rem; font-size: 0.78rem; cursor: pointer; color: var(--muted); transition: all 0.15s; }
+    .genre-chip:hover { border-color: var(--accent); color: var(--text); }
+    .genre-chip.active { background: var(--accent); border-color: var(--accent); color: white; }
+
+    /* ── GRID & CARDS ── */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: transform 0.15s, border-color 0.15s; position: relative; }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .card-cover { height: 110px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 800; color: rgba(255,255,255,0.9); text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+    .card-body { padding: 0.75rem; }
+    .card-title { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.2rem; line-height: 1.3; }
+    .card-sub { color: var(--muted); font-size: 0.75rem; }
+    .card-genre { display: inline-block; margin-top: 0.4rem; background: rgba(124,106,247,0.15); color: var(--accent); border-radius: 4px; padding: 0.12rem 0.4rem; font-size: 0.68rem; }
+    .card-rating { display: flex; align-items: center; gap: 0.25rem; margin-top: 0.4rem; font-size: 0.72rem; color: var(--star); }
+    .save-btn { position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,0.5); border: none; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.85rem; transition: background 0.15s; backdrop-filter: blur(4px); }
+    .save-btn:hover { background: rgba(0,0,0,0.75); }
+    .save-btn.saved { color: var(--accent2); }
+    .empty { text-align: center; padding: 3rem; color: var(--muted); font-size: 0.9rem; }
+
+    /* ── MODAL ── */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
+    .modal-close { position: absolute; top: 1rem; right: 1rem; background: var(--surface2); border: none; border-radius: 50%; width: 30px; height: 30px; color: var(--muted); cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
+    .modal-close:hover { color: var(--text); }
+    .modal-cover { width: 100%; height: 130px; border-radius: 8px; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 800; color: rgba(255,255,255,0.9); }
+    .modal h2 { font-size: 1.3rem; margin-bottom: 0.35rem; }
+    .modal .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.75rem; }
+    .modal .desc { line-height: 1.6; font-size: 0.9rem; color: var(--text); margin-bottom: 1.25rem; }
+    .modal-actions { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .btn { padding: 0.5rem 1rem; border-radius: 7px; border: none; cursor: pointer; font-size: 0.85rem; transition: opacity 0.15s; }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: transparent; border: 1px solid var(--red); color: var(--red); }
+    .btn:hover { opacity: 0.85; }
+
+    /* ── RATINGS & REVIEWS ── */
+    .rating-section { border-top: 1px solid var(--border); padding-top: 1.25rem; margin-top: 0.5rem; }
+    .rating-section h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem; }
+    .avg-rating { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; background: var(--surface2); border-radius: 8px; padding: 0.75rem 1rem; }
+    .avg-big { font-size: 2rem; font-weight: 800; color: var(--star); }
+    .stars-display { color: var(--star); font-size: 1.1rem; letter-spacing: 2px; }
+    .avg-sub { font-size: 0.8rem; color: var(--muted); }
+
+    .review-form { background: var(--surface2); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .review-form p { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.6rem; }
+    .star-picker { display: flex; gap: 0.3rem; margin-bottom: 0.75rem; }
+    .star-picker span { font-size: 1.5rem; cursor: pointer; color: var(--border); transition: color 0.1s; }
+    .star-picker span.lit { color: var(--star); }
+    .review-input { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); padding: 0.6rem 0.75rem; font-size: 0.85rem; resize: vertical; min-height: 70px; outline: none; font-family: inherit; }
+    .review-input:focus { border-color: var(--accent); }
+    .review-submit { margin-top: 0.5rem; background: var(--accent); border: none; border-radius: 6px; color: white; padding: 0.45rem 1rem; cursor: pointer; font-size: 0.85rem; }
+    .review-submit:hover { opacity: 0.88; }
+    .login-hint { font-size: 0.8rem; color: var(--muted); text-align: center; margin-bottom: 0.75rem; }
+    .login-hint a { color: var(--accent); cursor: pointer; }
+
+    .reviews-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .review-item { background: var(--surface2); border-radius: 8px; padding: 0.85rem; }
+    .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+    .review-user { font-size: 0.82rem; font-weight: 600; }
+    .review-stars { color: var(--star); font-size: 0.85rem; }
+    .review-text { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .review-date { font-size: 0.72rem; color: var(--muted); margin-top: 0.3rem; }
+    .no-reviews { text-align: center; padding: 1rem; color: var(--muted); font-size: 0.82rem; }
+
+    /* ── AUTH ── */
+    .auth-wrap { max-width: 400px; margin: 0 auto; padding: 1rem; }
+    .auth-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; }
+    .auth-card h2 { font-size: 1.2rem; margin-bottom: 1rem; }
+    .auth-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .auth-tabs button { flex: 1; padding: 0.5rem; border: none; border-radius: 6px; cursor: pointer; font-size: 0.85rem; transition: all 0.15s; background: var(--bg); color: var(--muted); }
+    .auth-tabs button.active { background: var(--accent); color: white; }
+    .form-group { margin-bottom: 0.8rem; }
+    .form-group label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.3rem; }
+    .form-group input { width: 100%; padding: 0.55rem 0.8rem; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-size: 0.88rem; outline: none; transition: border-color 0.15s; }
+    .form-group input:focus { border-color: var(--accent); }
+    .btn-full { width: 100%; padding: 0.6rem; background: var(--accent); border: none; border-radius: 6px; color: white; font-size: 0.9rem; cursor: pointer; margin-top: 0.25rem; }
+    .btn-full:hover { opacity: 0.88; }
+    .auth-msg { margin-top: 0.75rem; font-size: 0.82rem; text-align: center; }
+    .auth-msg.ok { color: #4ade80; }
+    .auth-msg.err { color: #f87171; }
+    .logged-in-card { text-align: center; padding: 3rem 1rem; }
+    .logged-in-card .avatar { width: 72px; height: 72px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 700; color: white; margin: 0 auto 1rem; }
+    .logged-in-card h2 { margin-bottom: 0.4rem; }
+    .logged-in-card p { color: var(--muted); font-size: 0.88rem; margin-bottom: 1.5rem; }
+    .btn-signout { padding: 0.5rem 1.5rem; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; font-size: 0.85rem; }
+    .btn-signout:hover { border-color: var(--red); color: var(--red); }
+
+    /* ── LIBRARY ── */
+    .library-section { margin-bottom: 2rem; }
+    .library-section h3 { font-size: 1rem; color: var(--muted); margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
+    .library-empty { text-align: center; padding: 3rem 1rem; }
+    .library-empty .icon { font-size: 3rem; margin-bottom: 0.75rem; }
+    .library-empty p { color: var(--muted); font-size: 0.9rem; }
+    .library-empty a { color: var(--accent); cursor: pointer; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="logo">Bibliothè<span>que</span></div>
-    <nav>
-      <button class="active" onclick="showTab('home', this)">Home</button>
-      <button onclick="showTab('books', this)">Books</button>
-      <button onclick="showTab('movies', this)">Movies</button>
-      <button onclick="showTab('account', this)">Account</button>
-    </nav>
-    <div class="search-bar">
-      <input type="text" id="searchInput" placeholder="Search books & movies…" onkeydown="if(event.key==='Enter') doSearch()" />
-      <button onclick="doSearch()">Search</button>
-    </div>
-  </header>
+<header>
+  <div class="logo">Bibliothè<span>que</span></div>
+  <nav>
+    <button class="active" onclick="showTab('home',this)">Home</button>
+    <button onclick="showTab('books',this)">Books</button>
+    <button onclick="showTab('movies',this)">Movies</button>
+    <button onclick="showTab('library',this)">Library</button>
+    <button onclick="showTab('account',this)">Account</button>
+  </nav>
+  <div class="search-bar">
+    <input id="searchInput" type="text" placeholder="Search…" onkeydown="if(event.key==='Enter')doSearch()" />
+    <button onclick="doSearch()">Go</button>
+  </div>
+</header>
 
-  <main>
-    <!-- HOME TAB -->
-    <div id="tab-home" class="tab-content active">
-      <div class="hero">
-        <h1>Your <em>library</em>, everywhere.</h1>
-        <p>Discover books and movies. Search, explore, and build your collection.</p>
-        <div class="stats" id="stats">
-          <div class="stat"><div class="num" id="stat-books">—</div><div class="label">Books</div></div>
-          <div class="stat"><div class="num" id="stat-movies">—</div><div class="label">Movies</div></div>
-        </div>
-      </div>
-      <div class="section-header"><h2>📚 Featured Books</h2></div>
-      <div class="grid" id="home-books"></div>
-      <div class="section-header"><h2>🎬 Featured Movies</h2></div>
-      <div class="grid" id="home-movies"></div>
-    </div>
-
-    <!-- BOOKS TAB -->
-    <div id="tab-books" class="tab-content">
-      <div class="section-header"><h2>All Books</h2></div>
-      <div class="grid" id="all-books"></div>
-    </div>
-
-    <!-- MOVIES TAB -->
-    <div id="tab-movies" class="tab-content">
-      <div class="section-header"><h2>All Movies</h2></div>
-      <div class="grid" id="all-movies"></div>
-    </div>
-
-    <!-- SEARCH RESULTS TAB -->
-    <div id="tab-search" class="tab-content">
-      <div class="search-results">
-        <h2 id="search-title">Search Results</h2>
-        <div class="result-section">
-          <h3>Books</h3>
-          <div class="grid" id="search-books"></div>
-        </div>
-        <div class="result-section" style="margin-top:1.5rem">
-          <h3>Movies</h3>
-          <div class="grid" id="search-movies"></div>
-        </div>
+<main>
+  <!-- HOME -->
+  <div id="tab-home" class="tab-content active">
+    <div class="hero">
+      <h1>Your <em>library</em>, everywhere.</h1>
+      <p>Discover books and movies. Rate, review, and save your favourites.</p>
+      <div class="stats">
+        <div class="stat"><div class="num" id="stat-books">—</div><div class="label">Books</div></div>
+        <div class="stat"><div class="num" id="stat-movies">—</div><div class="label">Movies</div></div>
       </div>
     </div>
+    <div class="section-header"><h2>📚 Featured Books</h2></div>
+    <div class="grid" id="home-books"></div>
+    <div class="section-header"><h2>🎬 Featured Movies</h2></div>
+    <div class="grid" id="home-movies"></div>
+  </div>
 
-    <!-- ACCOUNT TAB -->
-    <div id="tab-account" class="tab-content">
-      <div id="auth-logged-out">
-        <div class="auth-section">
-          <div class="auth-tabs">
-            <button class="active" id="login-tab" onclick="switchAuthTab('login')">Login</button>
-            <button id="register-tab" onclick="switchAuthTab('register')">Register</button>
-          </div>
+  <!-- BOOKS -->
+  <div id="tab-books" class="tab-content">
+    <div class="section-header"><h2>All Books</h2></div>
+    <div class="genre-filters" id="book-genre-filters"></div>
+    <div class="grid" id="all-books"></div>
+  </div>
 
-          <div id="login-form">
-            <div class="form-group"><label>Email</label><input type="email" id="login-email" placeholder="you@example.com" /></div>
-            <div class="form-group"><label>Password</label><input type="password" id="login-password" placeholder="••••••••" /></div>
-            <button class="btn-primary" onclick="login()">Sign In</button>
-          </div>
+  <!-- MOVIES -->
+  <div id="tab-movies" class="tab-content">
+    <div class="section-header"><h2>All Movies</h2></div>
+    <div class="genre-filters" id="movie-genre-filters"></div>
+    <div class="grid" id="all-movies"></div>
+  </div>
 
-          <div id="register-form" style="display:none">
-            <div class="form-group"><label>Username</label><input type="text" id="reg-username" placeholder="your_username" /></div>
-            <div class="form-group"><label>Email</label><input type="email" id="reg-email" placeholder="you@example.com" /></div>
-            <div class="form-group"><label>Password</label><input type="password" id="reg-password" placeholder="min. 6 characters" /></div>
-            <button class="btn-primary" onclick="register()">Create Account</button>
-          </div>
-
-          <div class="auth-msg" id="auth-msg"></div>
-        </div>
-      </div>
-
-      <div id="auth-logged-in" style="display:none; text-align:center; padding:3rem 1rem;">
-        <div style="font-size:3rem; margin-bottom:1rem;">👤</div>
-        <h2 id="welcome-name" style="margin-bottom:0.5rem;"></h2>
-        <p id="welcome-email" style="color:var(--muted); margin-bottom:1.5rem;"></p>
-        <button class="btn-primary" style="max-width:200px; display:inline-block;" onclick="logout()">Sign Out</button>
-      </div>
+  <!-- LIBRARY -->
+  <div id="tab-library" class="tab-content">
+    <div id="library-logged-out" class="library-empty">
+      <div class="icon">📚</div>
+      <p>Sign in to save books and movies to your personal library.</p>
+      <p style="margin-top:0.5rem"><a onclick="showTab('account', document.querySelector('nav button:nth-child(5)'))">Go to Account →</a></p>
     </div>
-  </main>
-
-  <!-- DETAIL MODAL -->
-  <div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
-    <div class="modal">
-      <button class="modal-close" onclick="closeModal()">×</button>
-      <div class="modal-cover" id="modal-cover"></div>
-      <h2 id="modal-title"></h2>
-      <div class="meta" id="modal-meta"></div>
-      <p class="desc" id="modal-desc"></p>
+    <div id="library-content" style="display:none">
+      <div class="library-section">
+        <h3>📚 Saved Books <span id="lib-book-count" style="font-size:0.78rem; background:var(--surface2); padding:0.15rem 0.5rem; border-radius:20px;"></span></h3>
+        <div class="grid" id="lib-books"></div>
+      </div>
+      <div class="library-section">
+        <h3>🎬 Saved Movies <span id="lib-movie-count" style="font-size:0.78rem; background:var(--surface2); padding:0.15rem 0.5rem; border-radius:20px;"></span></h3>
+        <div class="grid" id="lib-movies"></div>
+      </div>
     </div>
   </div>
 
-  <script>
-    const BASE = '/api';
-    let currentUser = JSON.parse(localStorage.getItem('bibliotheque_user') || 'null');
-    let allBooks = [], allMovies = [];
+  <!-- SEARCH -->
+  <div id="tab-search" class="tab-content">
+    <div class="section-header"><h2 id="search-title">Search Results</h2></div>
+    <div style="margin-bottom:1.5rem">
+      <div class="section-header" style="margin-bottom:0.75rem"><h3 style="font-size:0.95rem; color:var(--muted)">Books</h3></div>
+      <div class="grid" id="search-books"></div>
+    </div>
+    <div>
+      <div class="section-header" style="margin-bottom:0.75rem"><h3 style="font-size:0.95rem; color:var(--muted)">Movies</h3></div>
+      <div class="grid" id="search-movies"></div>
+    </div>
+  </div>
 
-    function initials(title) {
-      return title.split(' ').slice(0,2).map(w => w[0]).join('').toUpperCase();
-    }
-
-    function card(item, type) {
-      const sub = type === 'book' ? item.author : item.director;
-      return `<div class="card" onclick='openModal(${JSON.stringify(item)}, "${type}")'>
-        <div class="card-cover" style="background:${item.cover_color}">${initials(item.title)}</div>
-        <div class="card-body">
-          <div class="card-title">${item.title}</div>
-          <div class="card-sub">${sub} · ${item.year}</div>
-          <span class="card-genre">${item.genre}</span>
+  <!-- ACCOUNT -->
+  <div id="tab-account" class="tab-content">
+    <div class="auth-wrap" id="auth-logged-out">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="active" id="tab-login-btn" onclick="switchAuthTab('login')">Sign In</button>
+          <button id="tab-reg-btn" onclick="switchAuthTab('register')">Register</button>
         </div>
+        <div id="login-form">
+          <div class="form-group"><label>Email</label><input id="login-email" type="email" placeholder="you@example.com" /></div>
+          <div class="form-group"><label>Password</label><input id="login-pw" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')login()" /></div>
+          <button class="btn-full" onclick="login()">Sign In</button>
+        </div>
+        <div id="register-form" style="display:none">
+          <div class="form-group"><label>Username</label><input id="reg-username" type="text" placeholder="your_username" /></div>
+          <div class="form-group"><label>Email</label><input id="reg-email" type="email" placeholder="you@example.com" /></div>
+          <div class="form-group"><label>Password</label><input id="reg-pw" type="password" placeholder="min. 6 characters" onkeydown="if(event.key==='Enter')register()" /></div>
+          <button class="btn-full" onclick="register()">Create Account</button>
+        </div>
+        <div class="auth-msg" id="auth-msg"></div>
+      </div>
+    </div>
+    <div id="auth-logged-in" class="logged-in-card" style="display:none">
+      <div class="avatar" id="user-avatar"></div>
+      <h2 id="welcome-name"></h2>
+      <p id="welcome-email"></p>
+      <button class="btn-signout" onclick="logout()">Sign Out</button>
+    </div>
+  </div>
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-cover" id="modal-cover"></div>
+    <h2 id="modal-title"></h2>
+    <div class="meta" id="modal-meta"></div>
+    <p class="desc" id="modal-desc"></p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" id="modal-save-btn" onclick="toggleSave()">♡ Save</button>
+    </div>
+    <!-- Ratings & Reviews -->
+    <div class="rating-section">
+      <h3>Ratings &amp; Reviews</h3>
+      <div class="avg-rating" id="modal-avg" style="display:none">
+        <div class="avg-big" id="avg-num"></div>
+        <div>
+          <div class="stars-display" id="avg-stars"></div>
+          <div class="avg-sub" id="avg-sub"></div>
+        </div>
+      </div>
+      <div id="review-form-area"></div>
+      <div class="reviews-list" id="reviews-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const BASE = '/api';
+let currentUser = JSON.parse(localStorage.getItem('bib_user') || 'null');
+let token = localStorage.getItem('bib_token') || '';
+let allBooks = [], allMovies = [], librarySet = new Set();
+let modalItem = null, modalType = null;
+let selectedRating = 0;
+let activeBookGenre = 'All', activeMovieGenre = 'All';
+let allRatings = {}; // "book:1" -> avg
+
+function authHeaders() {
+  return token ? { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` } : { 'Content-Type': 'application/json' };
+}
+
+function libKey(type, id) { return `${type}:${id}`; }
+
+function initials(title) {
+  return title.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+}
+
+function starsHtml(avg, size = '0.85rem') {
+  if (avg == null) return '';
+  const full = Math.floor(avg), half = avg - full >= 0.5;
+  let s = '';
+  for (let i = 0; i < 5; i++) s += i < full ? '★' : (i === full && half ? '½' : '☆');
+  return `<span style="color:var(--star);font-size:${size}">${s}</span>`;
+}
+
+function card(item, type) {
+  const sub = type === 'book' ? item.author : item.director;
+  const key = libKey(type, item.id);
+  const saved = librarySet.has(key);
+  const avg = allRatings[key];
+  const ratingHtml = avg ? `<div class="card-rating">${starsHtml(avg)} <span style="color:var(--muted)">${avg.toFixed(1)}</span></div>` : '';
+  const saveIcon = saved ? '♥' : '♡';
+  const saveCls = saved ? 'save-btn saved' : 'save-btn';
+  return `<div class="card" onclick='openModal(${JSON.stringify(item).replace(/'/g,"&#39;")}, "${type}")'>
+    <button class="${saveCls}" id="save-${key}" onclick='event.stopPropagation();quickSave("${type}",${item.id})'>${saveIcon}</button>
+    <div class="card-cover" style="background:${item.cover_color}">${initials(item.title)}</div>
+    <div class="card-body">
+      <div class="card-title">${item.title}</div>
+      <div class="card-sub">${sub} · ${item.year}</div>
+      <span class="card-genre">${item.genre}</span>
+      ${ratingHtml}
+    </div>
+  </div>`;
+}
+
+function renderGrid(id, items, type) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = items.length ? items.map(i => card(i, type)).join('') : '<p class="empty">Nothing here.</p>';
+}
+
+function uniqueGenres(items) {
+  return ['All', ...new Set(items.map(i => i.genre)).values()];
+}
+
+function renderGenreFilters(containerId, genres, active, onSelect) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = genres.map(g =>
+    `<span class="genre-chip${g === active ? ' active' : ''}" onclick="(${onSelect.toString()})('${g}')">${g}</span>`
+  ).join('');
+}
+
+function filterAndRenderBooks(genre) {
+  activeBookGenre = genre;
+  const filtered = genre === 'All' ? allBooks : allBooks.filter(b => b.genre === genre);
+  renderGrid('all-books', filtered, 'book');
+  renderGenreFilters('book-genre-filters', uniqueGenres(allBooks), genre, filterAndRenderBooks);
+}
+
+function filterAndRenderMovies(genre) {
+  activeMovieGenre = genre;
+  const filtered = genre === 'All' ? allMovies : allMovies.filter(m => m.genre === genre);
+  renderGrid('all-movies', filtered, 'movie');
+  renderGenreFilters('movie-genre-filters', uniqueGenres(allMovies), genre, filterAndRenderMovies);
+}
+
+async function loadAllRatings() {
+  // Fetch avg ratings for all items lazily via search-style
+  // We'll collect them as we load books/movies individually
+}
+
+async function loadHome() {
+  const [br, mr] = await Promise.all([
+    fetch(`${BASE}/books`).then(r => r.json()),
+    fetch(`${BASE}/movies`).then(r => r.json())
+  ]);
+  allBooks = br.books || [];
+  allMovies = mr.movies || [];
+  document.getElementById('stat-books').textContent = allBooks.length;
+  document.getElementById('stat-movies').textContent = allMovies.length;
+  renderGrid('home-books', allBooks.slice(0, 6), 'book');
+  renderGrid('home-movies', allMovies.slice(0, 6), 'movie');
+  filterAndRenderBooks('All');
+  filterAndRenderMovies('All');
+}
+
+async function loadLibrary() {
+  if (!currentUser) {
+    document.getElementById('library-logged-out').style.display = '';
+    document.getElementById('library-content').style.display = 'none';
+    return;
+  }
+  document.getElementById('library-logged-out').style.display = 'none';
+  document.getElementById('library-content').style.display = '';
+  const data = await fetch(`${BASE}/library`, { headers: authHeaders() }).then(r => r.json());
+  const books = data.books || [], movies = data.movies || [];
+  document.getElementById('lib-book-count').textContent = books.length;
+  document.getElementById('lib-movie-count').textContent = movies.length;
+  renderGrid('lib-books', books, 'book');
+  renderGrid('lib-movies', movies, 'movie');
+  if (!books.length) document.getElementById('lib-books').innerHTML = '<p class="empty">No books saved yet. Browse books and hit ♡ to save them.</p>';
+  if (!movies.length) document.getElementById('lib-movies').innerHTML = '<p class="empty">No movies saved yet. Browse movies and hit ♡ to save them.</p>';
+}
+
+async function doSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  if (!q) return;
+  const data = await fetch(`${BASE}/search?q=${encodeURIComponent(q)}`).then(r => r.json());
+  document.getElementById('search-title').textContent = `"${q}" — ${data.total} results`;
+  renderGrid('search-books', data.results?.books || [], 'book');
+  renderGrid('search-movies', data.results?.movies || [], 'movie');
+  if (!data.results?.books?.length) document.getElementById('search-books').innerHTML = '<p class="empty">No books found.</p>';
+  if (!data.results?.movies?.length) document.getElementById('search-movies').innerHTML = '<p class="empty">No movies found.</p>';
+  showTabById('search');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+}
+
+// ── MODAL ──
+async function openModal(item, type) {
+  modalItem = item; modalType = type;
+  document.getElementById('modal-cover').style.background = item.cover_color;
+  document.getElementById('modal-cover').textContent = initials(item.title);
+  document.getElementById('modal-title').textContent = item.title;
+  const sub = type === 'book' ? `by ${item.author}` : `dir. ${item.director}`;
+  document.getElementById('modal-meta').textContent = `${sub} · ${item.year} · ${item.genre}`;
+  document.getElementById('modal-desc').textContent = item.description || '';
+  updateSaveBtn();
+  await loadReviews(item.id, type);
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+function updateSaveBtn() {
+  const key = libKey(modalType, modalItem.id);
+  const saved = librarySet.has(key);
+  const btn = document.getElementById('modal-save-btn');
+  if (btn) { btn.textContent = saved ? '♥ Saved' : '♡ Save'; btn.style.color = saved ? 'var(--accent2)' : ''; btn.style.borderColor = saved ? 'var(--accent2)' : ''; }
+}
+
+async function toggleSave() {
+  if (!currentUser) { closeModal(); showTabById('account'); document.querySelectorAll('nav button').forEach((b,i) => i===4 && b.classList.add('active')); return; }
+  const key = libKey(modalType, modalItem.id);
+  if (librarySet.has(key)) {
+    await fetch(`${BASE}/library/${modalType}/${modalItem.id}`, { method: 'DELETE', headers: authHeaders() });
+    librarySet.delete(key);
+  } else {
+    await fetch(`${BASE}/library`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ item_id: modalItem.id, item_type: modalType }) });
+    librarySet.add(key);
+  }
+  updateSaveBtn();
+  refreshSaveBtns(key);
+}
+
+async function quickSave(type, id) {
+  if (!currentUser) { showTabById('account'); document.querySelectorAll('nav button').forEach((b,i) => i===4 && b.classList.add('active')); return; }
+  const key = libKey(type, id);
+  if (librarySet.has(key)) {
+    await fetch(`${BASE}/library/${type}/${id}`, { method: 'DELETE', headers: authHeaders() });
+    librarySet.delete(key);
+  } else {
+    await fetch(`${BASE}/library`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ item_id: id, item_type: type }) });
+    librarySet.add(key);
+  }
+  refreshSaveBtns(key);
+}
+
+function refreshSaveBtns(key) {
+  const saved = librarySet.has(key);
+  document.querySelectorAll(`#save-${CSS.escape(key)}`).forEach(btn => {
+    btn.textContent = saved ? '♥' : '♡';
+    btn.className = saved ? 'save-btn saved' : 'save-btn';
+  });
+}
+
+async function loadLibrarySet() {
+  if (!currentUser) return;
+  const data = await fetch(`${BASE}/library`, { headers: authHeaders() }).then(r => r.json());
+  librarySet.clear();
+  (data.books || []).forEach(b => librarySet.add(libKey('book', b.id)));
+  (data.movies || []).forEach(m => librarySet.add(libKey('movie', m.id)));
+}
+
+// ── REVIEWS ──
+async function loadReviews(itemId, type) {
+  const hdrs = token ? { 'Authorization': `Bearer ${token}` } : {};
+  const data = await fetch(`${BASE}/reviews/${type}/${itemId}`, { headers: hdrs }).then(r => r.json());
+
+  // avg
+  const avgEl = document.getElementById('modal-avg');
+  if (data.avg_rating != null) {
+    avgEl.style.display = '';
+    document.getElementById('avg-num').textContent = data.avg_rating.toFixed(1);
+    document.getElementById('avg-stars').innerHTML = starsHtml(data.avg_rating, '1.2rem');
+    document.getElementById('avg-sub').textContent = `${data.total} review${data.total !== 1 ? 's' : ''}`;
+    allRatings[libKey(type, itemId)] = data.avg_rating;
+  } else {
+    avgEl.style.display = 'none';
+  }
+
+  // review form
+  const formArea = document.getElementById('review-form-area');
+  if (currentUser) {
+    const ur = data.user_review;
+    selectedRating = ur ? ur.rating : 0;
+    formArea.innerHTML = `
+      <div class="review-form">
+        <p>${ur ? 'Update your review:' : 'Write a review:'}</p>
+        <div class="star-picker" id="star-picker">
+          ${[1,2,3,4,5].map(n => `<span data-v="${n}" onclick="setRating(${n})" class="${n <= selectedRating ? 'lit' : ''}">★</span>`).join('')}
+        </div>
+        <textarea class="review-input" id="review-text" placeholder="What did you think? (optional)">${ur ? ur.review_text : ''}</textarea>
+        <button class="review-submit" onclick="submitReview(${itemId},'${type}')">
+          ${ur ? 'Update Review' : 'Post Review'}
+        </button>
       </div>`;
-    }
+  } else {
+    formArea.innerHTML = `<p class="login-hint">
+      <a onclick="closeModal();showTabById('account');document.querySelectorAll('nav button').forEach((b,i)=>i===4&&b.classList.add('active'))">Sign in</a> to rate and review.
+    </p>`;
+  }
 
-    function renderGrid(id, items, type) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.innerHTML = items.length ? items.map(i => card(i, type)).join('') : '<p class="empty">Nothing here yet.</p>';
-    }
+  // list
+  const listEl = document.getElementById('reviews-list');
+  if (data.reviews?.length) {
+    listEl.innerHTML = data.reviews.map(r => `
+      <div class="review-item">
+        <div class="review-header">
+          <span class="review-user">${r.username}</span>
+          <span class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>
+        </div>
+        ${r.review_text ? `<div class="review-text">${r.review_text}</div>` : ''}
+        <div class="review-date">${new Date(r.created_at).toLocaleDateString()}</div>
+      </div>`).join('');
+  } else {
+    listEl.innerHTML = '<p class="no-reviews">No reviews yet. Be the first!</p>';
+  }
+}
 
-    async function loadHome() {
-      const [br, mr] = await Promise.all([
-        fetch(`${BASE}/books`).then(r => r.json()),
-        fetch(`${BASE}/movies`).then(r => r.json())
-      ]);
-      allBooks = br.books || [];
-      allMovies = mr.movies || [];
-      document.getElementById('stat-books').textContent = allBooks.length;
-      document.getElementById('stat-movies').textContent = allMovies.length;
-      renderGrid('home-books', allBooks.slice(0, 6), 'book');
-      renderGrid('home-movies', allMovies.slice(0, 6), 'movie');
-      renderGrid('all-books', allBooks, 'book');
-      renderGrid('all-movies', allMovies, 'movie');
-    }
+function setRating(n) {
+  selectedRating = n;
+  document.querySelectorAll('#star-picker span').forEach(s => {
+    s.className = parseInt(s.dataset.v) <= n ? 'lit' : '';
+  });
+}
 
-    async function doSearch() {
-      const q = document.getElementById('searchInput').value.trim();
-      if (!q) return;
-      const data = await fetch(`${BASE}/search?q=${encodeURIComponent(q)}`).then(r => r.json());
-      document.getElementById('search-title').textContent = `Results for "${q}" (${data.total})`;
-      renderGrid('search-books', data.results?.books || [], 'book');
-      renderGrid('search-movies', data.results?.movies || [], 'movie');
-      showTabById('search');
-      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-    }
+async function submitReview(itemId, type) {
+  if (!selectedRating) { alert('Please select a star rating first.'); return; }
+  const text = document.getElementById('review-text').value.trim();
+  const res = await fetch(`${BASE}/reviews`, {
+    method: 'POST', headers: authHeaders(),
+    body: JSON.stringify({ item_id: itemId, item_type: type, rating: selectedRating, review_text: text })
+  });
+  if (res.ok) { await loadReviews(itemId, type); }
+}
 
-    function openModal(item, type) {
-      document.getElementById('modal-cover').style.background = item.cover_color;
-      document.getElementById('modal-cover').textContent = initials(item.title);
-      document.getElementById('modal-title').textContent = item.title;
-      const sub = type === 'book' ? `by ${item.author}` : `dir. ${item.director}`;
-      document.getElementById('modal-meta').textContent = `${sub} · ${item.year} · ${item.genre}`;
-      document.getElementById('modal-desc').textContent = item.description || 'No description available.';
-      document.getElementById('modal').classList.add('open');
-    }
-    function closeModal() { document.getElementById('modal').classList.remove('open'); }
+// ── AUTH ──
+function switchAuthTab(tab) {
+  document.getElementById('login-form').style.display = tab === 'login' ? '' : 'none';
+  document.getElementById('register-form').style.display = tab === 'register' ? '' : 'none';
+  document.getElementById('tab-login-btn').className = tab === 'login' ? 'active' : '';
+  document.getElementById('tab-reg-btn').className = tab === 'register' ? 'active' : '';
+  document.getElementById('auth-msg').textContent = '';
+}
 
-    function showTabById(id) {
-      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-      document.getElementById(`tab-${id}`).classList.add('active');
-    }
+function setAuthMsg(msg, ok) {
+  const el = document.getElementById('auth-msg');
+  el.textContent = msg; el.className = 'auth-msg ' + (ok ? 'ok' : 'err');
+}
 
-    function showTab(id, btn) {
-      showTabById(id);
-      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
+async function login() {
+  const email = document.getElementById('login-email').value;
+  const pw = document.getElementById('login-pw').value;
+  const res = await fetch(`${BASE}/auth/login`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({email, password: pw}) });
+  const data = await res.json();
+  if (!res.ok) { setAuthMsg(data.error, false); return; }
+  setSession(data.user, data.token);
+  await loadLibrarySet();
+  updateUserUI();
+}
 
-    function switchAuthTab(tab) {
-      document.getElementById('login-form').style.display = tab === 'login' ? '' : 'none';
-      document.getElementById('register-form').style.display = tab === 'register' ? '' : 'none';
-      document.getElementById('login-tab').classList.toggle('active', tab === 'login');
-      document.getElementById('register-tab').classList.toggle('active', tab === 'register');
-      document.getElementById('auth-msg').textContent = '';
-    }
+async function register() {
+  const username = document.getElementById('reg-username').value;
+  const email = document.getElementById('reg-email').value;
+  const pw = document.getElementById('reg-pw').value;
+  const res = await fetch(`${BASE}/auth/register`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({username, email, password: pw}) });
+  const data = await res.json();
+  if (!res.ok) { setAuthMsg(data.error, false); return; }
+  setAuthMsg('Account created! Welcome.', true);
+  setSession(data.user, data.token);
+  await loadLibrarySet();
+  setTimeout(updateUserUI, 600);
+}
 
-    function setAuthMsg(msg, ok) {
-      const el = document.getElementById('auth-msg');
-      el.textContent = msg;
-      el.className = 'auth-msg ' + (ok ? 'success' : 'error');
-    }
+function setSession(user, t) {
+  currentUser = user; token = t;
+  localStorage.setItem('bib_user', JSON.stringify(user));
+  localStorage.setItem('bib_token', t);
+}
 
-    async function login() {
-      const email = document.getElementById('login-email').value;
-      const password = document.getElementById('login-password').value;
-      const res = await fetch(`${BASE}/auth/login`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({email, password}) });
-      const data = await res.json();
-      if (!res.ok) { setAuthMsg(data.error, false); return; }
-      currentUser = data.user;
-      localStorage.setItem('bibliotheque_user', JSON.stringify(data.user));
-      localStorage.setItem('bibliotheque_token', data.token);
-      updateUserUI();
-    }
+function logout() {
+  currentUser = null; token = '';
+  localStorage.removeItem('bib_user');
+  localStorage.removeItem('bib_token');
+  librarySet.clear();
+  updateUserUI();
+  loadHome();
+}
 
-    async function register() {
-      const username = document.getElementById('reg-username').value;
-      const email = document.getElementById('reg-email').value;
-      const password = document.getElementById('reg-password').value;
-      const res = await fetch(`${BASE}/auth/register`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({username, email, password}) });
-      const data = await res.json();
-      if (!res.ok) { setAuthMsg(data.error, false); return; }
-      currentUser = data.user;
-      localStorage.setItem('bibliotheque_user', JSON.stringify(data.user));
-      localStorage.setItem('bibliotheque_token', data.token);
-      setAuthMsg('Account created!', true);
-      setTimeout(updateUserUI, 800);
-    }
+function updateUserUI() {
+  const out = document.getElementById('auth-logged-out');
+  const inEl = document.getElementById('auth-logged-in');
+  if (currentUser) {
+    out.style.display = 'none'; inEl.style.display = '';
+    document.getElementById('user-avatar').textContent = currentUser.username[0].toUpperCase();
+    document.getElementById('welcome-name').textContent = currentUser.username;
+    document.getElementById('welcome-email').textContent = currentUser.email;
+  } else {
+    out.style.display = ''; inEl.style.display = 'none';
+  }
+  loadLibrary();
+}
 
-    function logout() {
-      currentUser = null;
-      localStorage.removeItem('bibliotheque_user');
-      localStorage.removeItem('bibliotheque_token');
-      updateUserUI();
-    }
+function showTabById(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById(`tab-${id}`).classList.add('active');
+  if (id === 'library') loadLibrary();
+}
 
-    function updateUserUI() {
-      const out = document.getElementById('auth-logged-out');
-      const inEl = document.getElementById('auth-logged-in');
-      if (currentUser) {
-        out.style.display = 'none'; inEl.style.display = '';
-        document.getElementById('welcome-name').textContent = `Welcome back, ${currentUser.username}!`;
-        document.getElementById('welcome-email').textContent = currentUser.email;
-      } else {
-        out.style.display = ''; inEl.style.display = 'none';
-      }
-    }
+function showTab(id, btn) {
+  showTabById(id);
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
 
-    updateUserUI();
-    loadHome();
-  </script>
+// ── BOOT ──
+updateUserUI();
+if (currentUser) loadLibrarySet().then(() => loadHome()); else loadHome();
+</script>
 </body>
 </html>
