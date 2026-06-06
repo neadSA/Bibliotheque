@@ -8,6 +8,8 @@ import libraryRouter from "./library";
 import reviewsRouter from "./reviews";
 import progressRouter from "./progress";
 import profileRouter from "./profile";
+import feedRouter from "./feed";
+import chatRouter from "./chat";
 
 const router: IRouter = Router();
 
@@ -20,5 +22,7 @@ router.use(libraryRouter);
 router.use(reviewsRouter);
 router.use(progressRouter);
 router.use(profileRouter);
+router.use(feedRouter);
+router.use(chatRouter);
 
 export default router;

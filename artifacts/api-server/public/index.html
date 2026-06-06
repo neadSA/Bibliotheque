@@ -14,54 +14,73 @@
 body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
 
 /* HEADER */
-header{padding:0 1.5rem;height:58px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:1rem;background:var(--surface);position:sticky;top:0;z-index:50}
-.logo{font-size:1.25rem;font-weight:800;white-space:nowrap;flex-shrink:0}
+header{padding:0 1.25rem;height:56px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.75rem;background:var(--surface);position:sticky;top:0;z-index:50}
+.logo{font-size:1.2rem;font-weight:800;white-space:nowrap;flex-shrink:0;cursor:pointer}
 .logo span{color:var(--accent)}
-nav{display:flex;gap:2px;flex:1;justify-content:center}
-nav button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.82rem;padding:0.4rem 0.75rem;border-radius:6px;transition:all .15s;white-space:nowrap}
+nav{display:flex;gap:2px;flex:1;justify-content:center;flex-wrap:wrap}
+nav button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.8rem;padding:0.38rem 0.7rem;border-radius:6px;transition:all .15s;white-space:nowrap}
 nav button.active,nav button:hover{background:var(--accent);color:#fff}
-.search-bar{display:flex;gap:0.35rem;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:0.35rem 0.65rem;align-items:center;width:230px;flex-shrink:0}
-.search-bar input{background:none;border:none;outline:none;color:var(--text);font-size:0.82rem;flex:1;min-width:0}
+
+/* LIVE SEARCH BOX */
+.search-wrap{position:relative;flex-shrink:0}
+.search-bar{display:flex;gap:.3rem;background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:.3rem .55rem;align-items:center;width:220px;transition:border-color .15s}
+.search-bar:focus-within{border-color:var(--accent)}
+.search-bar input{background:none;border:none;outline:none;color:var(--text);font-size:0.8rem;flex:1;min-width:0}
 .search-bar input::placeholder{color:var(--muted)}
-.search-bar button{background:var(--accent);border:none;border-radius:5px;color:#fff;padding:.2rem .55rem;cursor:pointer;font-size:0.78rem}
+.search-bar button{background:var(--accent);border:none;border-radius:5px;color:#fff;padding:.18rem .5rem;cursor:pointer;font-size:0.75rem}
+.search-dropdown{position:absolute;top:calc(100% + 4px);right:0;width:340px;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.5);z-index:200;overflow:hidden;display:none;max-height:420px;overflow-y:auto}
+.search-dropdown.open{display:block}
+.sd-section{padding:.5rem .7rem .25rem;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.sd-item{display:flex;align-items:center;gap:.65rem;padding:.5rem .75rem;cursor:pointer;transition:background .12s;border-radius:0}
+.sd-item:hover{background:var(--surface2)}
+.sd-thumb{width:32px;height:42px;border-radius:4px;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700}
+.sd-thumb img{width:100%;height:100%;object-fit:cover}
+.sd-info{flex:1;min-width:0}
+.sd-title{font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-sub{font-size:.72rem;color:var(--muted)}
+.sd-type{font-size:.65rem;padding:.1rem .35rem;border-radius:4px;flex-shrink:0}
+.sd-type-book{background:rgba(124,106,247,.18);color:var(--accent)}
+.sd-type-movie{background:rgba(233,109,192,.18);color:var(--accent2)}
+.sd-empty{padding:.75rem;text-align:center;color:var(--muted);font-size:.82rem}
+.sd-spinner{padding:.75rem;text-align:center;color:var(--muted);font-size:.8rem}
 
 /* MAIN */
-main{max-width:1200px;margin:0 auto;padding:1.75rem}
+main{max-width:1200px;margin:0 auto;padding:1.5rem}
 .tab-content{display:none}
 .tab-content.active{display:block}
 
 /* HERO */
-.hero{text-align:center;padding:2rem 1rem 1.5rem}
-.hero h1{font-size:2.4rem;font-weight:800;margin-bottom:.5rem}
+.hero{text-align:center;padding:1.75rem 1rem 1.25rem}
+.hero h1{font-size:2.3rem;font-weight:800;margin-bottom:.45rem}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.hero p{color:var(--muted);font-size:.95rem;margin-bottom:1.25rem}
-.stats{display:flex;gap:.85rem;justify-content:center;margin-bottom:1.75rem;flex-wrap:wrap}
-.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.75rem 1.2rem;text-align:center;min-width:100px}
-.stat .num{font-size:1.7rem;font-weight:700;color:var(--accent)}
-.stat .label{color:var(--muted);font-size:.72rem;margin-top:.1rem}
-.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem}
-.section-header h2{font-size:1.1rem;font-weight:600}
+.hero p{color:var(--muted);font-size:.93rem;margin-bottom:1.2rem}
+.stats{display:flex;gap:.75rem;justify-content:center;margin-bottom:1.5rem;flex-wrap:wrap}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.7rem 1.1rem;text-align:center;min-width:95px}
+.stat .num{font-size:1.65rem;font-weight:700;color:var(--accent)}
+.stat .label{color:var(--muted);font-size:.7rem;margin-top:.1rem}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.85rem}
+.section-header h2{font-size:1.05rem;font-weight:600}
 
 /* GENRE CHIPS */
-.genre-filters{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.1rem}
-.chip{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:.28rem .8rem;font-size:.75rem;cursor:pointer;color:var(--muted);transition:all .15s;user-select:none}
+.genre-filters{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.chip{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:.25rem .75rem;font-size:.73rem;cursor:pointer;color:var(--muted);transition:all .15s;user-select:none}
 .chip:hover{border-color:var(--accent);color:var(--text)}
 .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
 
 /* GRID + CARDS */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.9rem;margin-bottom:2.25rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.85rem;margin-bottom:2rem}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s;position:relative}
 .card:hover{transform:translateY(-3px);border-color:var(--accent)}
-.card-cover{height:210px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.card-cover{height:205px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
 .card-cover img{width:100%;height:100%;object-fit:cover;display:block}
-.card-cover .initials{font-size:1.8rem;font-weight:800;color:rgba(255,255,255,.9);text-shadow:0 2px 8px rgba(0,0,0,.4);z-index:1}
-.card-body{padding:.7rem}
-.card-title{font-size:.82rem;font-weight:600;margin-bottom:.2rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card-sub{color:var(--muted);font-size:.72rem}
-.card-genre{display:inline-block;margin-top:.35rem;background:rgba(124,106,247,.15);color:var(--accent);border-radius:4px;padding:.1rem .38rem;font-size:.66rem}
-.card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:.4rem}
-.card-rating{font-size:.7rem;color:var(--star)}
-.card-status{font-size:.65rem;padding:.1rem .4rem;border-radius:4px;font-weight:600}
+.card-cover .initials{font-size:1.75rem;font-weight:800;color:rgba(255,255,255,.9);text-shadow:0 2px 8px rgba(0,0,0,.4);z-index:1}
+.card-body{padding:.65rem}
+.card-title{font-size:.8rem;font-weight:600;margin-bottom:.18rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-sub{color:var(--muted);font-size:.7rem}
+.card-genre{display:inline-block;margin-top:.3rem;background:rgba(124,106,247,.15);color:var(--accent);border-radius:4px;padding:.1rem .35rem;font-size:.64rem}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:.35rem}
+.card-rating{font-size:.68rem;color:var(--star)}
+.card-status{font-size:.63rem;padding:.1rem .38rem;border-radius:4px;font-weight:600}
 .status-want_to{background:rgba(56,189,248,.15);color:var(--blue)}
 .status-in_progress{background:rgba(251,146,60,.15);color:var(--orange)}
 .status-completed{background:rgba(34,197,94,.15);color:var(--green)}
@@ -73,133 +92,198 @@ main{max-width:1200px;margin:0 auto;padding:1.75rem}
 /* MODAL */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:100;align-items:flex-start;justify-content:center;padding:1.5rem 1rem;overflow-y:auto}
 .modal-overlay.open{display:flex}
-.modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.6rem;max-width:580px;width:100%;margin:auto;position:relative}
-.modal-close{position:absolute;top:.9rem;right:.9rem;background:var(--surface2);border:none;border-radius:50%;width:28px;height:28px;color:var(--muted);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;max-width:580px;width:100%;margin:auto;position:relative}
+.modal-close{position:absolute;top:.85rem;right:.85rem;background:var(--surface2);border:none;border-radius:50%;width:28px;height:28px;color:var(--muted);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center}
 .modal-close:hover{color:var(--text)}
-.modal-cover{width:100%;height:160px;border-radius:8px;margin-bottom:1.1rem;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:800;color:rgba(255,255,255,.9)}
+.modal-cover{width:100%;height:155px;border-radius:8px;margin-bottom:1rem;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:800;color:rgba(255,255,255,.9)}
 .modal-cover img{width:100%;height:100%;object-fit:cover}
-.modal h2{font-size:1.25rem;margin-bottom:.3rem}
-.modal .meta{color:var(--muted);font-size:.82rem;margin-bottom:.65rem}
-.modal .desc{line-height:1.6;font-size:.88rem;color:var(--text);margin-bottom:1.1rem}
-
-/* MODAL ACTIONS */
-.modal-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem;align-items:center}
-.btn{padding:.42rem .9rem;border-radius:7px;border:none;cursor:pointer;font-size:.82rem;transition:opacity .15s;white-space:nowrap}
+.modal h2{font-size:1.2rem;margin-bottom:.28rem}
+.modal .meta{color:var(--muted);font-size:.8rem;margin-bottom:.6rem}
+.modal .desc{line-height:1.6;font-size:.86rem;color:var(--text);margin-bottom:1rem}
+.modal-actions{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.2rem;align-items:center}
+.btn{padding:.4rem .85rem;border-radius:7px;border:none;cursor:pointer;font-size:.8rem;transition:opacity .15s;white-space:nowrap}
 .btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
 .btn-outline:hover,.btn-accent:hover,.btn-primary:hover{opacity:.82}
 .btn-accent{background:var(--accent);color:#fff}
 .btn-primary{background:var(--accent);color:#fff}
 .btn-saved{border-color:var(--accent2);color:var(--accent2)}
-.progress-picker{display:flex;gap:.35rem;flex-wrap:wrap}
-.ppick{padding:.3rem .7rem;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:.75rem;transition:all .15s}
+.progress-picker{display:flex;gap:.3rem;flex-wrap:wrap}
+.ppick{padding:.28rem .65rem;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:.73rem;transition:all .15s}
 .ppick:hover{border-color:var(--text);color:var(--text)}
 .ppick.active-want_to{background:rgba(56,189,248,.15);border-color:var(--blue);color:var(--blue)}
 .ppick.active-in_progress{background:rgba(251,146,60,.15);border-color:var(--orange);color:var(--orange)}
 .ppick.active-completed{background:rgba(34,197,94,.15);border-color:var(--green);color:var(--green)}
-.ppick-clear{color:var(--muted);border-color:transparent;font-size:.7rem}
+.ppick-clear{color:var(--muted);border-color:transparent;font-size:.68rem}
 .ppick-clear:hover{border-color:var(--red);color:var(--red)}
-
-/* RATINGS */
-.rating-section{border-top:1px solid var(--border);padding-top:1.1rem;margin-top:.5rem}
-.rating-section h3{font-size:.9rem;font-weight:600;margin-bottom:.7rem}
-.avg-block{display:flex;align-items:center;gap:.75rem;background:var(--surface2);border-radius:8px;padding:.65rem 1rem;margin-bottom:.85rem}
-.avg-big{font-size:1.8rem;font-weight:800;color:var(--star)}
+.rating-section{border-top:1px solid var(--border);padding-top:1rem;margin-top:.5rem}
+.rating-section h3{font-size:.88rem;font-weight:600;margin-bottom:.65rem}
+.avg-block{display:flex;align-items:center;gap:.7rem;background:var(--surface2);border-radius:8px;padding:.6rem .9rem;margin-bottom:.8rem}
+.avg-big{font-size:1.75rem;font-weight:800;color:var(--star)}
 .avg-stars{color:var(--star);font-size:1rem;letter-spacing:2px}
-.avg-sub{font-size:.75rem;color:var(--muted);margin-top:.1rem}
-.review-form{background:var(--surface2);border-radius:8px;padding:.9rem;margin-bottom:.85rem}
-.review-form label{font-size:.78rem;color:var(--muted);display:block;margin-bottom:.5rem}
-.star-picker{display:flex;gap:.25rem;margin-bottom:.6rem}
-.star-picker span{font-size:1.4rem;cursor:pointer;color:var(--border);transition:color .1s;line-height:1}
+.avg-sub{font-size:.73rem;color:var(--muted);margin-top:.1rem}
+.review-form{background:var(--surface2);border-radius:8px;padding:.85rem;margin-bottom:.8rem}
+.review-form label{font-size:.76rem;color:var(--muted);display:block;margin-bottom:.45rem}
+.star-picker{display:flex;gap:.25rem;margin-bottom:.55rem}
+.star-picker span{font-size:1.35rem;cursor:pointer;color:var(--border);transition:color .1s;line-height:1}
 .star-picker span.lit{color:var(--star)}
-.review-input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:.55rem .7rem;font-size:.82rem;resize:vertical;min-height:64px;outline:none;font-family:inherit}
+.review-input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:.5rem .65rem;font-size:.8rem;resize:vertical;min-height:60px;outline:none;font-family:inherit}
 .review-input:focus{border-color:var(--accent)}
-.review-submit{margin-top:.45rem;background:var(--accent);border:none;border-radius:6px;color:#fff;padding:.4rem .9rem;cursor:pointer;font-size:.82rem}
+.review-submit{margin-top:.4rem;background:var(--accent);border:none;border-radius:6px;color:#fff;padding:.38rem .85rem;cursor:pointer;font-size:.8rem}
 .review-submit:hover{opacity:.88}
-.login-hint{font-size:.78rem;color:var(--muted);text-align:center;margin-bottom:.75rem}
+.login-hint{font-size:.76rem;color:var(--muted);text-align:center;margin-bottom:.7rem}
 .login-hint a{color:var(--accent);cursor:pointer;text-decoration:underline}
-.reviews-list{display:flex;flex-direction:column;gap:.65rem}
-.review-item{background:var(--surface2);border-radius:8px;padding:.75rem}
-.review-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem}
-.review-user{font-size:.8rem;font-weight:600}
-.review-stars{color:var(--star);font-size:.8rem}
-.review-text{font-size:.8rem;color:var(--muted);line-height:1.5}
-.review-date{font-size:.7rem;color:var(--muted);margin-top:.25rem}
-.no-reviews{text-align:center;padding:.9rem;color:var(--muted);font-size:.8rem}
+.reviews-list{display:flex;flex-direction:column;gap:.6rem}
+.review-item{background:var(--surface2);border-radius:8px;padding:.7rem}
+.review-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.25rem}
+.review-user{font-size:.78rem;font-weight:600}
+.review-stars{color:var(--star);font-size:.78rem}
+.review-text{font-size:.78rem;color:var(--muted);line-height:1.5}
+.review-date{font-size:.68rem;color:var(--muted);margin-top:.22rem}
+.no-reviews{text-align:center;padding:.85rem;color:var(--muted);font-size:.78rem}
 
 /* AUTH */
 .auth-wrap{max-width:400px;margin:0 auto;padding:.5rem}
-.auth-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem}
-.auth-tabs{display:flex;gap:.45rem;margin-bottom:1.1rem}
-.auth-tabs button{flex:1;padding:.45rem;border:none;border-radius:6px;cursor:pointer;font-size:.83rem;transition:all .15s;background:var(--bg);color:var(--muted)}
+.auth-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem}
+.auth-tabs{display:flex;gap:.4rem;margin-bottom:1rem}
+.auth-tabs button{flex:1;padding:.42rem;border:none;border-radius:6px;cursor:pointer;font-size:.82rem;transition:all .15s;background:var(--bg);color:var(--muted)}
 .auth-tabs button.active{background:var(--accent);color:#fff}
-.form-group{margin-bottom:.75rem}
-.form-group label{display:block;font-size:.76rem;color:var(--muted);margin-bottom:.28rem}
-.form-group input{width:100%;padding:.52rem .78rem;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:.86rem;outline:none;transition:border-color .15s}
+.form-group{margin-bottom:.7rem}
+.form-group label{display:block;font-size:.74rem;color:var(--muted);margin-bottom:.25rem}
+.form-group input{width:100%;padding:.5rem .75rem;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:.84rem;outline:none;transition:border-color .15s}
 .form-group input:focus{border-color:var(--accent)}
-.btn-full{width:100%;padding:.58rem;background:var(--accent);border:none;border-radius:6px;color:#fff;font-size:.88rem;cursor:pointer;margin-top:.2rem}
+.btn-full{width:100%;padding:.55rem;background:var(--accent);border:none;border-radius:6px;color:#fff;font-size:.86rem;cursor:pointer;margin-top:.2rem}
 .btn-full:hover{opacity:.88}
-.auth-msg{margin-top:.7rem;font-size:.8rem;text-align:center}
+.auth-msg{margin-top:.65rem;font-size:.78rem;text-align:center}
 .auth-msg.ok{color:#4ade80}.auth-msg.err{color:#f87171}
 .logged-in-card{text-align:center;padding:2.5rem 1rem}
-.user-avatar-lg{width:68px;height:68px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:700;color:#fff;margin:0 auto 1rem}
-.logged-in-card h2{margin-bottom:.35rem}
-.logged-in-card p{color:var(--muted);font-size:.86rem;margin-bottom:1.25rem}
-.btn-signout{padding:.45rem 1.4rem;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--muted);cursor:pointer;font-size:.82rem}
+.user-avatar-lg{width:66px;height:66px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.65rem;font-weight:700;color:#fff;margin:0 auto 1rem}
+.logged-in-card h2{margin-bottom:.3rem}
+.logged-in-card p{color:var(--muted);font-size:.84rem;margin-bottom:1.2rem}
+.btn-signout{padding:.42rem 1.3rem;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--muted);cursor:pointer;font-size:.8rem}
 .btn-signout:hover{border-color:var(--red);color:var(--red)}
 
 /* LIBRARY */
-.lib-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.25rem}
-.lib-tab{padding:.35rem .8rem;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--muted);cursor:pointer;font-size:.78rem;transition:all .15s}
+.lib-tabs{display:flex;gap:.38rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.lib-tab{padding:.32rem .75rem;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--muted);cursor:pointer;font-size:.76rem;transition:all .15s}
 .lib-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.lib-count{display:inline-block;background:var(--surface2);border-radius:10px;padding:0 .4rem;font-size:.68rem;margin-left:.3rem;vertical-align:middle}
+.lib-count{display:inline-block;background:var(--surface2);border-radius:10px;padding:0 .38rem;font-size:.66rem;margin-left:.28rem;vertical-align:middle}
 
 /* PROFILE */
-.profile-grid{display:grid;grid-template-columns:280px 1fr;gap:1.5rem;align-items:start}
+.profile-grid{display:grid;grid-template-columns:270px 1fr;gap:1.4rem;align-items:start}
 @media(max-width:700px){.profile-grid{grid-template-columns:1fr}}
-.profile-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;text-align:center;margin-bottom:1.25rem}
-.profile-avatar{width:72px;height:72px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.9rem;font-weight:700;color:#fff;margin:0 auto .9rem}
-.profile-username{font-size:1.15rem;font-weight:700;margin-bottom:.2rem}
-.profile-email{font-size:.78rem;color:var(--muted);margin-bottom:.5rem}
-.profile-joined{font-size:.72rem;color:var(--muted)}
-.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1.25rem}
-.stat-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.7rem .5rem;text-align:center}
-.stat-box .n{font-size:1.4rem;font-weight:700}
-.stat-box .l{font-size:.68rem;color:var(--muted);margin-top:.1rem;line-height:1.2}
-.section-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.25rem;margin-bottom:1rem}
-.section-card h3{font-size:.9rem;font-weight:600;margin-bottom:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-size:.72rem}
-.genre-bar{display:flex;align-items:center;gap:.65rem;margin-bottom:.55rem}
-.genre-bar-label{font-size:.8rem;width:140px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.genre-bar-track{flex:1;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.profile-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;text-align:center;margin-bottom:1.2rem}
+.profile-avatar{width:70px;height:70px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.85rem;font-weight:700;color:#fff;margin:0 auto .85rem}
+.profile-username{font-size:1.1rem;font-weight:700;margin-bottom:.2rem}
+.profile-email{font-size:.76rem;color:var(--muted);margin-bottom:.45rem}
+.profile-joined{font-size:.7rem;color:var(--muted)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-bottom:1.2rem}
+.stat-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.65rem .45rem;text-align:center}
+.stat-box .n{font-size:1.35rem;font-weight:700}
+.stat-box .l{font-size:.66rem;color:var(--muted);margin-top:.08rem;line-height:1.2}
+.section-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:.9rem}
+.section-card h3{font-size:.7rem;font-weight:600;margin-bottom:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.genre-bar{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.genre-bar-label{font-size:.78rem;width:130px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.genre-bar-track{flex:1;height:5px;background:var(--surface2);border-radius:3px;overflow:hidden}
 .genre-bar-fill{height:100%;border-radius:3px;background:var(--accent)}
-.genre-bar-count{font-size:.72rem;color:var(--muted);width:24px;text-align:right;flex-shrink:0}
-.activity-feed{display:flex;flex-direction:column;gap:.5rem}
-.activity-item{display:flex;gap:.75rem;align-items:flex-start;padding:.5rem .75rem;background:var(--surface2);border-radius:8px}
-.act-icon{font-size:1rem;flex-shrink:0;margin-top:.05rem}
+.genre-bar-count{font-size:.7rem;color:var(--muted);width:22px;text-align:right;flex-shrink:0}
+.activity-feed{display:flex;flex-direction:column;gap:.45rem}
+.activity-item{display:flex;gap:.7rem;align-items:flex-start;padding:.45rem .7rem;background:var(--surface2);border-radius:8px}
+.act-icon{font-size:.95rem;flex-shrink:0;margin-top:.05rem}
 .act-body{flex:1;min-width:0}
-.act-title{font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.act-detail{font-size:.74rem;color:var(--muted)}
-.act-time{font-size:.68rem;color:var(--muted);flex-shrink:0;margin-top:.2rem}
-.no-activity{text-align:center;padding:1.5rem;color:var(--muted);font-size:.85rem}
+.act-title{font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act-detail{font-size:.72rem;color:var(--muted)}
+.act-time{font-size:.66rem;color:var(--muted);flex-shrink:0;margin-top:.18rem;white-space:nowrap}
+.no-activity{text-align:center;padding:1.4rem;color:var(--muted);font-size:.84rem}
 .profile-placeholder{text-align:center;padding:3rem 1rem}
-.profile-placeholder .icon{font-size:3rem;margin-bottom:.75rem}
-.profile-placeholder p{color:var(--muted);font-size:.9rem}
+.profile-placeholder .icon{font-size:3rem;margin-bottom:.7rem}
+.profile-placeholder p{color:var(--muted);font-size:.88rem}
 .profile-placeholder a{color:var(--accent);cursor:pointer}
+
+/* SOCIAL FEED */
+.feed-layout{display:grid;grid-template-columns:1fr 320px;gap:1.4rem;align-items:start}
+@media(max-width:820px){.feed-layout{grid-template-columns:1fr}}
+.feed-list{display:flex;flex-direction:column;gap:.65rem}
+.feed-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.85rem 1rem;display:flex;gap:.85rem;align-items:flex-start;transition:border-color .15s;cursor:pointer}
+.feed-card:hover{border-color:var(--accent)}
+.feed-thumb{width:44px;height:58px;border-radius:6px;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700}
+.feed-thumb img{width:100%;height:100%;object-fit:cover}
+.feed-body{flex:1;min-width:0}
+.feed-user{font-size:.75rem;color:var(--muted);margin-bottom:.18rem}
+.feed-user strong{color:var(--accent);font-weight:600}
+.feed-title{font-size:.88rem;font-weight:600;margin-bottom:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed-detail{font-size:.76rem;color:var(--muted)}
+.feed-meta{display:flex;gap:.5rem;align-items:center;margin-top:.3rem}
+.feed-genre{font-size:.65rem;background:rgba(124,106,247,.15);color:var(--accent);border-radius:4px;padding:.08rem .32rem}
+.feed-time{font-size:.67rem;color:var(--muted)}
+.feed-stars{color:var(--star);font-size:.76rem}
+.feed-kind-badge{font-size:.63rem;padding:.1rem .35rem;border-radius:4px;flex-shrink:0;font-weight:600;margin-top:.12rem}
+.fkb-review{background:rgba(245,158,11,.15);color:var(--star)}
+.fkb-completed{background:rgba(34,197,94,.15);color:var(--green)}
+.fkb-progress{background:rgba(251,146,60,.15);color:var(--orange)}
+.fkb-want{background:rgba(56,189,248,.15);color:var(--blue)}
+.feed-empty{text-align:center;padding:3rem 1rem;color:var(--muted);font-size:.88rem}
+.feed-spinner{text-align:center;padding:2rem;color:var(--muted);font-size:.84rem}
+
+/* AI CHAT */
+.chat-panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:sticky;top:72px;max-height:calc(100vh - 90px)}
+.chat-header{padding:.75rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.55rem;flex-shrink:0}
+.chat-header .ai-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.chat-header h3{font-size:.88rem;font-weight:600;flex:1}
+.chat-header p{font-size:.68rem;color:var(--muted)}
+.chat-messages{flex:1;overflow-y:auto;padding:.75rem;display:flex;flex-direction:column;gap:.6rem;min-height:200px;max-height:420px}
+.msg{display:flex;gap:.5rem;align-items:flex-start;max-width:100%}
+.msg-user{flex-direction:row-reverse}
+.msg-bubble{background:var(--surface2);border-radius:10px;padding:.5rem .75rem;font-size:.8rem;line-height:1.55;max-width:90%;word-wrap:break-word}
+.msg-user .msg-bubble{background:var(--accent);color:#fff}
+.msg-ai .msg-bubble{background:var(--surface2)}
+.msg-avatar{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;margin-top:2px}
+.msg-ai .msg-avatar{background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.msg-user .msg-avatar{background:var(--surface3)}
+.msg-bubble p{margin-bottom:.4rem}
+.msg-bubble p:last-child{margin-bottom:0}
+.msg-bubble strong{color:inherit;font-weight:700}
+.msg-bubble ul,.msg-bubble ol{padding-left:1.1rem;margin:.25rem 0}
+.msg-bubble li{margin-bottom:.2rem}
+.typing-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;animation:tdot 1.2s infinite;margin:0 1px}
+.typing-dot:nth-child(2){animation-delay:.2s}
+.typing-dot:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.chat-input-area{padding:.6rem .75rem;border-top:1px solid var(--border);display:flex;gap:.45rem;flex-shrink:0}
+.chat-input{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:.45rem .65rem;font-size:.8rem;outline:none;font-family:inherit;resize:none;max-height:96px;overflow-y:auto;line-height:1.4;transition:border-color .15s}
+.chat-input:focus{border-color:var(--accent)}
+.chat-send{background:var(--accent);border:none;border-radius:8px;color:#fff;padding:.45rem .7rem;cursor:pointer;font-size:.88rem;flex-shrink:0;align-self:flex-end;transition:opacity .15s}
+.chat-send:hover{opacity:.85}
+.chat-send:disabled{opacity:.4;cursor:not-allowed}
+.chat-suggestions{display:flex;flex-direction:column;gap:.3rem;padding:.5rem .75rem;border-bottom:1px solid var(--border)}
+.sugg-label{font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.15rem}
+.sugg-btn{background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--muted);padding:.3rem .6rem;font-size:.73rem;cursor:pointer;text-align:left;transition:all .12s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sugg-btn:hover{border-color:var(--accent);color:var(--text)}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">Bibliothè<span>que</span></div>
+  <div class="logo" onclick="showTab('home',document.querySelector('nav button'))">Bibliothè<span>que</span></div>
   <nav>
     <button class="active" onclick="showTab('home',this)">Home</button>
     <button onclick="showTab('books',this)">Books</button>
     <button onclick="showTab('movies',this)">Movies</button>
+    <button onclick="showTab('feed',this)">Discover</button>
     <button onclick="showTab('library',this)">Library</button>
     <button onclick="showTab('profile',this)">Profile</button>
     <button onclick="showTab('account',this)">Account</button>
   </nav>
-  <div class="search-bar">
-    <input id="searchInput" type="text" placeholder="Search…" onkeydown="if(event.key==='Enter')doSearch()" />
-    <button onclick="doSearch()">Go</button>
+  <div class="search-wrap" id="search-wrap">
+    <div class="search-bar">
+      <input id="searchInput" type="text" placeholder="Search books & movies…"
+        oninput="onSearchInput(this.value)"
+        onkeydown="if(event.key==='Enter'){doFullSearch();event.preventDefault()}"
+        onfocus="openSearchDropdown()"
+        autocomplete="off" />
+      <button onclick="doFullSearch()">Go</button>
+    </div>
+    <div class="search-dropdown" id="searchDropdown"></div>
   </div>
 </header>
 
@@ -216,9 +300,9 @@ main{max-width:1200px;margin:0 auto;padding:1.75rem}
       <div class="stat"><div class="num" id="stat-reviews">—</div><div class="label">Reviews</div></div>
     </div>
   </div>
-  <div class="section-header"><h2>📚 Featured Books</h2></div>
+  <div class="section-header"><h2>📚 Featured Books</h2><button class="btn btn-outline" onclick="showTabByName('books')">View all →</button></div>
   <div class="grid" id="home-books"></div>
-  <div class="section-header"><h2>🎬 Featured Movies</h2></div>
+  <div class="section-header"><h2>🎬 Featured Movies</h2><button class="btn btn-outline" onclick="showTabByName('movies')">View all →</button></div>
   <div class="grid" id="home-movies"></div>
 </div>
 
@@ -234,6 +318,44 @@ main{max-width:1200px;margin:0 auto;padding:1.75rem}
   <div class="section-header"><h2>All Movies</h2></div>
   <div class="genre-filters" id="movie-genre-filters"></div>
   <div class="grid" id="all-movies"></div>
+</div>
+
+<!-- DISCOVER / SOCIAL FEED -->
+<div id="tab-feed" class="tab-content">
+  <div class="feed-layout">
+    <div>
+      <div class="section-header"><h2>🌐 Community Activity</h2></div>
+      <div id="feed-list"><div class="feed-spinner">Loading community activity…</div></div>
+    </div>
+    <!-- AI CHAT -->
+    <div class="chat-panel">
+      <div class="chat-header">
+        <div class="ai-dot"></div>
+        <div>
+          <h3>AI Librarian</h3>
+          <p>Ask for recommendations</p>
+        </div>
+      </div>
+      <div class="chat-suggestions" id="chat-suggestions">
+        <div class="sugg-label">Try asking</div>
+        <button class="sugg-btn" onclick="sendSuggestion(this)">Recommend a book like Dune</button>
+        <button class="sugg-btn" onclick="sendSuggestion(this)">Best sci-fi movies in the catalog?</button>
+        <button class="sugg-btn" onclick="sendSuggestion(this)">What should I read after 1984?</button>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="msg msg-ai">
+          <div class="msg-avatar">📚</div>
+          <div class="msg-bubble">Hello! I'm your AI Librarian. Ask me for personalised book and movie recommendations, or anything about what's in the Bibliothèque catalog.</div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <textarea class="chat-input" id="chatInput" placeholder="Ask for a recommendation…" rows="1"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){sendChat();event.preventDefault()}"
+          oninput="autoResize(this)"></textarea>
+        <button class="chat-send" id="chatSendBtn" onclick="sendChat()">➤</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- LIBRARY -->
@@ -253,19 +375,6 @@ main{max-width:1200px;margin:0 auto;padding:1.75rem}
     <div style="font-size:3rem;margin-bottom:.75rem">📚</div>
     <p>Sign in to track your reading and watching progress.</p>
     <p style="margin-top:.5rem"><a style="color:var(--accent);cursor:pointer" onclick="showTabByName('account')">Go to Account →</a></p>
-  </div>
-</div>
-
-<!-- SEARCH -->
-<div id="tab-search" class="tab-content">
-  <div class="section-header"><h2 id="search-title">Search Results</h2></div>
-  <div style="margin-bottom:1.5rem">
-    <h3 style="font-size:.88rem;color:var(--muted);margin-bottom:.7rem">Books</h3>
-    <div class="grid" id="search-books"></div>
-  </div>
-  <div>
-    <h3 style="font-size:.88rem;color:var(--muted);margin-bottom:.7rem">Movies</h3>
-    <div class="grid" id="search-movies"></div>
   </div>
 </div>
 
@@ -370,6 +479,9 @@ let librarySet=new Set(), progressMap=new Map(), allRatings={};
 let modalItem=null, modalType=null, selectedRating=0;
 let activeBookGenre='All', activeMovieGenre='All';
 let libItems=[], activeLibTab='all';
+let chatHistory=[];
+let chatStreaming=false;
+let searchTimer=null;
 
 function auth(extra={}) {
   const h = {'Content-Type':'application/json',...extra};
@@ -377,39 +489,33 @@ function auth(extra={}) {
   return h;
 }
 function libKey(t,id){return `${t}:${id}`}
-
 function initials(title){
   return title.split(' ').filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
 }
-
 function coverHtml(item) {
   if (item.cover_url) {
-    return `<img src="${item.cover_url}" alt="${item.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><span class="initials" style="display:none;position:absolute">${initials(item.title)}</span>`;
+    return `<img src="${item.cover_url}" alt="${item.title}" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')" /><span class="initials" style="display:none;position:absolute">${initials(item.title)}</span>`;
   }
   return `<span class="initials">${initials(item.title)}</span>`;
 }
-
 function statusBadge(key) {
   const s = progressMap.get(key);
   if (!s) return '';
   const labels = {want_to:'Want to',in_progress:'In Progress',completed:'Completed'};
   return `<span class="card-status status-${s}">${labels[s]||s}</span>`;
 }
-
-function starsStr(avg, size='0.82rem') {
+function starsStr(avg, size='0.8rem') {
   if (avg==null) return '';
   const full=Math.floor(avg), half=avg-full>=0.5;
   let s='';
   for(let i=0;i<5;i++) s += i<full ? '★' : (i===full&&half ? '½' : '☆');
   return `<span style="color:var(--star);font-size:${size}">${s}</span>`;
 }
-
 function card(item, type) {
   const sub = type==='book' ? item.author : item.director;
   const key = libKey(type, item.id);
   const saved = librarySet.has(key);
   const avg = allRatings[key];
-  const itemJson = JSON.stringify(item).replace(/"/g,'&quot;');
   return `<div class="card" onclick="openModal('${type}',${item.id})">
     <button class="save-btn${saved?' saved':''}" id="save-${key.replace(':','-')}"
       onclick="event.stopPropagation();quickSave('${type}',${item.id})">${saved?'♥':'♡'}</button>
@@ -425,31 +531,26 @@ function card(item, type) {
     </div>
   </div>`;
 }
-
 function renderGrid(id, items, type) {
   const el=document.getElementById(id);
   if(!el) return;
   el.innerHTML = items.length ? items.map(i=>card(i,type)).join('') : '<p class="empty">Nothing here yet.</p>';
 }
-
 function uniqueGenres(items) {
   return ['All',...new Set(items.map(i=>i.genre))];
 }
-
 function renderGenreFilters(cid, genres, active, fn) {
   const el=document.getElementById(cid); if(!el) return;
   el.innerHTML = genres.map(g=>
     `<span class="chip${g===active?' active':''}" onclick="${fn}('${g.replace(/'/g,"\\'")}')">  ${g}</span>`
   ).join('');
 }
-
 function filterBooks(genre) {
   activeBookGenre=genre;
   const filtered = genre==='All' ? allBooks : allBooks.filter(b=>b.genre===genre);
   renderGrid('all-books', filtered, 'book');
   renderGenreFilters('book-genre-filters', uniqueGenres(allBooks), genre, 'filterBooks');
 }
-
 function filterMovies(genre) {
   activeMovieGenre=genre;
   const filtered = genre==='All' ? allMovies : allMovies.filter(m=>m.genre===genre);
@@ -484,9 +585,6 @@ async function loadUserData() {
   progressMap.clear();
   (progData.books||[]).forEach(b=>progressMap.set(libKey('book',b.id), b.status));
   (progData.movies||[]).forEach(m=>progressMap.set(libKey('movie',m.id), m.status));
-
-  // merge for library view
-  const all = [];
   const libMap = {};
   (libData.books||[]).forEach(b=>{ libMap[libKey('book',b.id)]={...b,_type:'book',_saved:true}; });
   (libData.movies||[]).forEach(m=>{ libMap[libKey('movie',m.id)]={...m,_type:'movie',_saved:true}; });
@@ -500,8 +598,6 @@ async function loadUserData() {
   });
   libItems = Object.values(libMap);
   updateLibCounts();
-
-  // Update home stats
   const completed = [...progressMap.values()].filter(s=>s==='completed').length;
   document.getElementById('stat-completed').textContent = completed;
 }
@@ -521,7 +617,6 @@ function switchLibTab(tab, btn) {
   btn.classList.add('active');
   renderLibGrid();
 }
-
 function renderLibGrid() {
   const grid=document.getElementById('lib-grid');
   if(!grid) return;
@@ -546,21 +641,238 @@ async function loadLibraryView() {
   refreshAllGrids();
 }
 
-async function doSearch() {
-  const q=document.getElementById('searchInput').value.trim(); if(!q) return;
-  const data=await fetch(`${BASE}/search?q=${encodeURIComponent(q)}`).then(r=>r.json());
-  document.getElementById('search-title').textContent=`"${q}" — ${data.total} results`;
-  renderGrid('search-books', data.results?.books||[], 'book');
-  renderGrid('search-movies', data.results?.movies||[], 'movie');
-  if(!data.results?.books?.length) document.getElementById('search-books').innerHTML='<p class="empty">No books found.</p>';
-  if(!data.results?.movies?.length) document.getElementById('search-movies').innerHTML='<p class="empty">No movies found.</p>';
-  showTabById('search');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+// ── LIVE SEARCH ──
+let searchAbort = null;
+function onSearchInput(val) {
+  clearTimeout(searchTimer);
+  const q = val.trim();
+  if (!q) { closeSearchDropdown(); return; }
+  openSearchDropdown();
+  document.getElementById('searchDropdown').innerHTML = '<div class="sd-spinner">Searching…</div>';
+  searchTimer = setTimeout(()=>runLiveSearch(q), 280);
+}
+
+async function runLiveSearch(q) {
+  if (searchAbort) searchAbort.abort();
+  searchAbort = new AbortController();
+  try {
+    const data = await fetch(`${BASE}/search?q=${encodeURIComponent(q)}`, {signal:searchAbort.signal}).then(r=>r.json());
+    const dd = document.getElementById('searchDropdown');
+    const books = (data.results?.books||[]).slice(0,5);
+    const movies = (data.results?.movies||[]).slice(0,5);
+    if (!books.length && !movies.length) {
+      dd.innerHTML = '<div class="sd-empty">No results found.</div>';
+      return;
+    }
+    let html = '';
+    if (books.length) {
+      html += '<div class="sd-section">Books</div>';
+      books.forEach(b => {
+        const thumb = b.cover_url
+          ? `<img src="${b.cover_url}" alt="" onerror="this.style.display='none'" />`
+          : initials(b.title);
+        html += `<div class="sd-item" onclick="closeSearchDropdown();openModal('book',${b.id})">
+          <div class="sd-thumb" style="background:${b.cover_color}">${thumb}</div>
+          <div class="sd-info"><div class="sd-title">${b.title}</div><div class="sd-sub">${b.author} · ${b.year}</div></div>
+          <span class="sd-type sd-type-book">Book</span>
+        </div>`;
+      });
+    }
+    if (movies.length) {
+      html += '<div class="sd-section">Movies</div>';
+      movies.forEach(m => {
+        const thumb = m.cover_url
+          ? `<img src="${m.cover_url}" alt="" onerror="this.style.display='none'" />`
+          : initials(m.title);
+        html += `<div class="sd-item" onclick="closeSearchDropdown();openModal('movie',${m.id})">
+          <div class="sd-thumb" style="background:${m.cover_color}">${thumb}</div>
+          <div class="sd-info"><div class="sd-title">${m.title}</div><div class="sd-sub">${m.director} · ${m.year}</div></div>
+          <span class="sd-type sd-type-movie">Movie</span>
+        </div>`;
+      });
+    }
+    if (data.total > 10) html += `<div class="sd-item" onclick="doFullSearch()" style="justify-content:center;color:var(--accent);font-size:.78rem">View all ${data.total} results →</div>`;
+    dd.innerHTML = html;
+  } catch(e) { if (e.name!=='AbortError') console.error(e); }
+}
+
+function openSearchDropdown() {
+  document.getElementById('searchDropdown').classList.add('open');
+}
+function closeSearchDropdown() {
+  document.getElementById('searchDropdown').classList.remove('open');
+  document.getElementById('searchDropdown').innerHTML = '';
+}
+
+document.addEventListener('click', e => {
+  if (!document.getElementById('search-wrap').contains(e.target)) closeSearchDropdown();
+});
+
+function doFullSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  if (!q) return;
+  closeSearchDropdown();
+  // Show inline results on books/movies tabs — navigate to books tab with filtered view
+  const filtered_books = allBooks.filter(b =>
+    [b.title,b.author,b.genre,b.description||''].some(f=>f.toLowerCase().includes(q.toLowerCase()))
+  );
+  const filtered_movies = allMovies.filter(m =>
+    [m.title,m.director,m.genre,m.description||''].some(f=>f.toLowerCase().includes(q.toLowerCase()))
+  );
+  // Show both on the home tab temporarily
+  renderGrid('home-books', filtered_books, 'book');
+  renderGrid('home-movies', filtered_movies, 'movie');
+  document.querySelector('#tab-home .section-header h2').textContent = `📚 Books — "${q}"`;
+  document.querySelectorAll('#tab-home .section-header')[1].querySelector('h2').textContent = `🎬 Movies — "${q}"`;
+  showTabByName('home');
+}
+
+// ── SOCIAL FEED ──
+async function loadFeed() {
+  const listEl = document.getElementById('feed-list');
+  listEl.innerHTML = '<div class="feed-spinner">Loading community activity…</div>';
+  try {
+    const data = await fetch(`${BASE}/feed?limit=40`, {headers: token?{Authorization:`Bearer ${token}`}:{}}).then(r=>r.json());
+    const events = data.events || [];
+    if (!events.length) {
+      listEl.innerHTML = '<div class="feed-empty"><div style="font-size:2.5rem;margin-bottom:.75rem">🌱</div><p>No community activity yet. Be the first to rate something!</p></div>';
+      return;
+    }
+    listEl.innerHTML = events.map(ev => {
+      const thumb = ev.cover_url
+        ? `<img src="${ev.cover_url}" alt="" onerror="this.style.display='none'" />`
+        : `<span style="color:rgba(255,255,255,.85);font-size:.75rem;font-weight:700">${initials(ev.title||'?')}</span>`;
+      const stars = ev.rating ? `<span class="feed-stars">${'★'.repeat(ev.rating)}${'☆'.repeat(5-ev.rating)}</span>` : '';
+      let badge='', badgeCls='';
+      if (ev.kind==='review') { badge='Review'; badgeCls='fkb-review'; }
+      else if (ev.detail?.includes('Finished')) { badge='Completed'; badgeCls='fkb-completed'; }
+      else if (ev.detail?.includes('Currently')) { badge='Reading/Watching'; badgeCls='fkb-progress'; }
+      else { badge='Want to'; badgeCls='fkb-want'; }
+      const itemType = ev.item_type;
+      const itemId = ev.item_id;
+      return `<div class="feed-card" onclick="openModal('${itemType}',${itemId})">
+        <div class="feed-thumb" style="background:${ev.cover_color||'#4f46e5'}">${thumb}</div>
+        <div class="feed-body">
+          <div class="feed-user"><strong>${ev.username}</strong></div>
+          <div class="feed-title">${ev.title}</div>
+          <div class="feed-detail">${ev.detail||''} ${stars}</div>
+          <div class="feed-meta">
+            <span class="feed-genre">${ev.genre||''}</span>
+            <span class="feed-time">${timeAgo(new Date(ev.at+'Z'))}</span>
+          </div>
+        </div>
+        <span class="feed-kind-badge ${badgeCls}">${badge}</span>
+      </div>`;
+    }).join('');
+  } catch(e) {
+    listEl.innerHTML = '<div class="feed-empty">Could not load feed. Try refreshing.</div>';
+  }
+}
+
+// ── AI CHAT ──
+function autoResize(el) {
+  el.style.height='auto';
+  el.style.height=Math.min(el.scrollHeight,96)+'px';
+}
+
+function sendSuggestion(btn) {
+  document.getElementById('chatInput').value = btn.textContent;
+  document.getElementById('chat-suggestions').style.display='none';
+  sendChat();
+}
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg || chatStreaming) return;
+  input.value = ''; input.style.height='auto';
+  document.getElementById('chat-suggestions').style.display='none';
+  chatHistory.push({role:'user', content:msg});
+  appendChatMsg('user', msg);
+  chatStreaming = true;
+  document.getElementById('chatSendBtn').disabled = true;
+  const aiMsgId = 'ai-msg-'+Date.now();
+  const typingHtml = `<div class="msg msg-ai" id="${aiMsgId}">
+    <div class="msg-avatar">📚</div>
+    <div class="msg-bubble" id="${aiMsgId}-bubble"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
+  </div>`;
+  document.getElementById('chat-messages').insertAdjacentHTML('beforeend', typingHtml);
+  scrollChatBottom();
+  let fullText = '';
+  try {
+    const resp = await fetch(`${BASE}/chat`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json', ...(token?{Authorization:`Bearer ${token}`}:{})},
+      body: JSON.stringify({messages: chatHistory.slice(-12)})
+    });
+    if (!resp.ok || !resp.body) throw new Error('Chat failed');
+    const reader = resp.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '';
+    const bubbleEl = document.getElementById(`${aiMsgId}-bubble`);
+    let started = false;
+    while(true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream:true});
+      const lines = buf.split('\n');
+      buf = lines.pop();
+      for (const line of lines) {
+        if (!line.startsWith('data:')) continue;
+        try {
+          const parsed = JSON.parse(line.slice(5).trim());
+          if (parsed.content) {
+            if (!started) { bubbleEl.innerHTML = ''; started = true; }
+            fullText += parsed.content;
+            bubbleEl.innerHTML = renderMarkdown(fullText);
+            scrollChatBottom();
+          }
+          if (parsed.done || parsed.error) break;
+        } catch {}
+      }
+    }
+    if (fullText) chatHistory.push({role:'assistant', content:fullText});
+  } catch(e) {
+    document.getElementById(`${aiMsgId}-bubble`).innerHTML = '<em style="color:var(--red)">Sorry, something went wrong. Try again.</em>';
+  }
+  chatStreaming = false;
+  document.getElementById('chatSendBtn').disabled = false;
+}
+
+function appendChatMsg(role, text) {
+  const isUser = role==='user';
+  const html = `<div class="msg ${isUser?'msg-user':'msg-ai'}">
+    <div class="msg-avatar">${isUser?(currentUser?currentUser.username[0].toUpperCase():'?'):'📚'}</div>
+    <div class="msg-bubble">${isUser?escHtml(text):renderMarkdown(text)}</div>
+  </div>`;
+  document.getElementById('chat-messages').insertAdjacentHTML('beforeend', html);
+  scrollChatBottom();
+}
+
+function scrollChatBottom() {
+  const el = document.getElementById('chat-messages');
+  el.scrollTop = el.scrollHeight;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function renderMarkdown(text) {
+  // Simple markdown: bold, bullets, line breaks
+  return text
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g,'<em>$1</em>')
+    .replace(/^[-•] (.+)$/gm,'<li>$1</li>')
+    .replace(/(<li>.*<\/li>)/s,'<ul>$1</ul>')
+    .replace(/\n\n/g,'</p><p>')
+    .replace(/\n/g,'<br>')
+    .replace(/^(.+)$/,'<p>$1</p>');
 }
 
 // ── MODAL ──
 const itemCache = {};
-
 async function openModal(type, id) {
   const cacheKey=libKey(type,id);
   let item = itemCache[cacheKey];
@@ -570,8 +882,6 @@ async function openModal(type, id) {
     itemCache[cacheKey]=item;
   }
   modalItem=item; modalType=type;
-
-  // cover
   const coverEl=document.getElementById('modal-cover');
   coverEl.style.background=item.cover_color;
   if (item.cover_url) {
@@ -579,27 +889,22 @@ async function openModal(type, id) {
   } else {
     coverEl.innerHTML=`<span>${initials(item.title)}</span>`;
   }
-
   document.getElementById('modal-title').textContent=item.title;
   const sub=type==='book'?`by ${item.author}`:`dir. ${item.director}`;
   document.getElementById('modal-meta').textContent=`${sub} · ${item.year} · ${item.genre}`;
   document.getElementById('modal-desc').textContent=item.description||'';
-
   updateModalSaveBtn();
   updateModalProgressBtns();
   await loadReviews(item.id, type);
   document.getElementById('modal').classList.add('open');
 }
-
 function closeModal() { document.getElementById('modal').classList.remove('open'); }
-
 function updateModalSaveBtn() {
   const key=libKey(modalType,modalItem.id);
   const saved=librarySet.has(key);
   const btn=document.getElementById('modal-save-btn');
   if(btn){btn.textContent=saved?'♥ Saved':'♡ Save'; btn.className=`btn btn-outline${saved?' btn-saved':''}`; }
 }
-
 function updateModalProgressBtns() {
   const key=libKey(modalType,modalItem.id);
   const cur=progressMap.get(key)||null;
@@ -608,7 +913,6 @@ function updateModalProgressBtns() {
     b.className=`ppick${cur===s?' active-'+s:''}`;
   });
 }
-
 async function toggleSave() {
   if(!currentUser){ goToAccount(); return; }
   const key=libKey(modalType,modalItem.id);
@@ -621,7 +925,6 @@ async function toggleSave() {
   }
   updateModalSaveBtn(); refreshSaveBtn(libKey(modalType,modalItem.id));
 }
-
 async function quickSave(type,id) {
   if(!currentUser){ goToAccount(); return; }
   const key=libKey(type,id);
@@ -634,14 +937,12 @@ async function quickSave(type,id) {
   }
   refreshSaveBtn(key);
 }
-
 function refreshSaveBtn(key) {
   const saved=librarySet.has(key);
   const sid='save-'+key.replace(':','-');
   const btn=document.getElementById(sid);
   if(btn){btn.textContent=saved?'♥':'♡'; btn.className=`save-btn${saved?' saved':''}`; }
 }
-
 async function setProgress(status) {
   if(!currentUser){ goToAccount(); return; }
   await fetch(`${BASE}/progress`,{method:'POST',headers:auth(),
@@ -649,33 +950,18 @@ async function setProgress(status) {
   const key=libKey(modalType,modalItem.id);
   progressMap.set(key,status);
   updateModalProgressBtns();
-  refreshCardStatus(key);
+  refreshAllGrids();
+  const completed = [...progressMap.values()].filter(s=>s==='completed').length;
+  document.getElementById('stat-completed').textContent = completed;
 }
-
 async function clearProgress() {
   if(!currentUser){ goToAccount(); return; }
   await fetch(`${BASE}/progress/${modalType}/${modalItem.id}`,{method:'DELETE',headers:auth()});
   const key=libKey(modalType,modalItem.id);
   progressMap.delete(key);
   updateModalProgressBtns();
-  refreshCardStatus(key);
-}
-
-function refreshCardStatus(key) {
-  // Re-render card status badges across all visible grids
-  document.querySelectorAll('.card').forEach(c=>{
-    const btn=c.querySelector('.save-btn');
-    if(!btn) return;
-    const sid=btn.id.replace('save-','');
-    if(sid.replace('-',':'===key)){
-      const sb=c.querySelector('.card-status');
-      if(sb) sb.outerHTML=statusBadge(key);
-    }
-  });
-  // Simpler: refresh relevant grids
   refreshAllGrids();
 }
-
 function refreshAllGrids() {
   renderGrid('home-books', allBooks.slice(0,6), 'book');
   renderGrid('home-movies', allMovies.slice(0,6), 'movie');
@@ -687,7 +973,6 @@ function refreshAllGrids() {
 async function loadReviews(itemId, type) {
   const hdrs=token?{Authorization:`Bearer ${token}`}:{};
   const data=await fetch(`${BASE}/reviews/${type}/${itemId}`,{headers:hdrs}).then(r=>r.json());
-
   const avgEl=document.getElementById('modal-avg');
   if(data.avg_rating!=null){
     avgEl.style.display='';
@@ -696,13 +981,12 @@ async function loadReviews(itemId, type) {
     document.getElementById('avg-sub').textContent=`${data.total} review${data.total!==1?'s':''}`;
     allRatings[libKey(type,itemId)]=data.avg_rating;
   } else { avgEl.style.display='none'; }
-
   const formArea=document.getElementById('review-form-area');
   if(currentUser){
     const ur=data.user_review;
     selectedRating=ur?ur.rating:0;
     formArea.innerHTML=`<div class="review-form">
-      <label>${ur?'Update your review:':'Rate this ${type}:'}</label>
+      <label>${ur?'Update your review:':'Rate this:'}</label>
       <div class="star-picker" id="star-picker">
         ${[1,2,3,4,5].map(n=>`<span data-v="${n}" onclick="setRating(${n})" class="${n<=selectedRating?'lit':''}" >★</span>`).join('')}
       </div>
@@ -712,7 +996,6 @@ async function loadReviews(itemId, type) {
   } else {
     formArea.innerHTML=`<p class="login-hint"><a onclick="closeModal();goToAccount()">Sign in</a> to rate and review.</p>`;
   }
-
   const listEl=document.getElementById('reviews-list');
   listEl.innerHTML=data.reviews?.length
     ? data.reviews.map(r=>`<div class="review-item">
@@ -723,18 +1006,20 @@ async function loadReviews(itemId, type) {
       </div>`).join('')
     : '<p class="no-reviews">No reviews yet. Be the first!</p>';
 }
-
 function setRating(n) {
   selectedRating=n;
   document.querySelectorAll('#star-picker span').forEach(s=>{ s.className=parseInt(s.dataset.v)<=n?'lit':''; });
 }
-
 async function submitReview(itemId, type) {
   if(!selectedRating){ alert('Please pick a star rating first.'); return; }
   const text=document.getElementById('review-text').value.trim();
   const res=await fetch(`${BASE}/reviews`,{method:'POST',headers:auth(),
     body:JSON.stringify({item_id:itemId,item_type:type,rating:selectedRating,review_text:text})});
-  if(res.ok) await loadReviews(itemId,type);
+  if(res.ok){
+    await loadReviews(itemId,type);
+    const completed=(await fetch(`${BASE}/profile`,{headers:auth()}).then(r=>r.json()).catch(()=>({stats:{total_reviews:0}}))).stats?.total_reviews;
+    if(completed!=null) document.getElementById('stat-reviews').textContent=completed;
+  }
 }
 
 // ── PROFILE ──
@@ -746,27 +1031,21 @@ async function loadProfile() {
   }
   document.getElementById('profile-unauthed').style.display='none';
   document.getElementById('profile-content').style.display='';
-
   const data=await fetch(`${BASE}/profile`,{headers:auth()}).then(r=>r.json());
   const {user,stats,favorite_genres,recent_activity}=data;
-
   document.getElementById('pa').textContent=user.username[0].toUpperCase();
   document.getElementById('pu').textContent=user.username;
   document.getElementById('pe').textContent=user.email;
   document.getElementById('pj').textContent=`Member since ${new Date(user.created_at+'Z').toLocaleDateString('en-US',{year:'numeric',month:'long'})}`;
-
-  // Stats
   const sg=document.getElementById('profile-stats');
   sg.innerHTML=[
     {n:stats.books_completed,l:'Books\nRead',c:'var(--green)'},
     {n:stats.movies_completed,l:'Movies\nWatched',c:'var(--green)'},
     {n:stats.books_in_progress+stats.movies_in_progress,l:'In\nProgress',c:'var(--orange)'},
     {n:stats.books_want_to+stats.movies_want_to,l:'Want\nto',c:'var(--blue)'},
-    {n:stats.total_reviews,l:'Reviews\nWritten',c:'var(--star)'},
-    {n:stats.total_saved,l:'Items\nSaved',c:'var(--accent)'},
+    {n:stats.total_reviews,l:'Reviews',c:'var(--star)'},
+    {n:stats.total_saved,l:'Saved',c:'var(--accent)'},
   ].map(s=>`<div class="stat-box"><div class="n" style="color:${s.c}">${s.n}</div><div class="l">${s.l}</div></div>`).join('');
-
-  // Genres
   const gb=document.getElementById('genre-bars');
   if(favorite_genres.length){
     const max=favorite_genres[0].cnt;
@@ -776,10 +1055,8 @@ async function loadProfile() {
       <div class="genre-bar-count">${g.cnt}</div>
     </div>`).join('');
   } else {
-    gb.innerHTML='<p style="color:var(--muted);font-size:.82rem">Save or track items to see your favourite genres.</p>';
+    gb.innerHTML='<p style="color:var(--muted);font-size:.8rem">Save or track items to see your favourite genres.</p>';
   }
-
-  // Activity
   const af=document.getElementById('activity-feed');
   if(recent_activity.length){
     const icons={progress_book:'📖',progress_movie:'🎬',review_book:'⭐',review_movie:'⭐',save_book:'🔖',save_movie:'🔖'};
@@ -798,8 +1075,6 @@ async function loadProfile() {
   } else {
     af.innerHTML='<p class="no-activity">No activity yet. Start saving and tracking!</p>';
   }
-
-  // Update review count in stats display
   document.getElementById('stat-reviews').textContent=stats.total_reviews;
 }
 
@@ -820,12 +1095,10 @@ function switchAuthTab(tab) {
   document.getElementById('tab-reg-btn').className=tab==='register'?'active':'';
   document.getElementById('auth-msg').textContent='';
 }
-
 function setAuthMsg(msg,ok){
   const el=document.getElementById('auth-msg');
   el.textContent=msg; el.className='auth-msg '+(ok?'ok':'err');
 }
-
 async function login() {
   const email=document.getElementById('login-email').value;
   const pw=document.getElementById('login-pw').value;
@@ -835,7 +1108,6 @@ async function login() {
   setSession(data.user,data.token);
   await afterLogin();
 }
-
 async function register() {
   const username=document.getElementById('reg-username').value;
   const email=document.getElementById('reg-email').value;
@@ -843,19 +1115,17 @@ async function register() {
   const res=await fetch(`${BASE}/auth/register`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,email,password:pw})});
   const data=await res.json();
   if(!res.ok){setAuthMsg(data.error,false);return;}
-  setAuthMsg('Account created! Welcome.', true);
+  setAuthMsg('Account created! Welcome.',true);
   setSession(data.user,data.token);
   setTimeout(afterLogin,600);
 }
-
 function setSession(user,t){ currentUser=user; token=t; localStorage.setItem('bib_user',JSON.stringify(user)); localStorage.setItem('bib_token',t); }
-
 async function afterLogin() {
   updateUserUI();
   await loadUserData();
   refreshAllGrids();
+  showTabByName('home');
 }
-
 function logout() {
   currentUser=null; token=''; librarySet.clear(); progressMap.clear();
   localStorage.removeItem('bib_user'); localStorage.removeItem('bib_token');
@@ -863,7 +1133,6 @@ function logout() {
   document.getElementById('stat-completed').textContent='—';
   document.getElementById('stat-reviews').textContent='—';
 }
-
 function updateUserUI() {
   const out=document.getElementById('auth-logged-out');
   const inEl=document.getElementById('auth-logged-in');
@@ -874,28 +1143,32 @@ function updateUserUI() {
     document.getElementById('welcome-email').textContent=currentUser.email;
   } else { out.style.display=''; inEl.style.display='none'; }
 }
-
 function goToAccount() {
-  showTabById('account');
-  document.querySelectorAll('nav button').forEach(b=>{ if(b.textContent==='Account') b.classList.add('active'); else b.classList.remove('active'); });
+  showTabByName('account');
 }
-
 function showTabByName(name) {
-  showTabById(name);
-  document.querySelectorAll('nav button').forEach(b=>{ b.classList.toggle('active', b.textContent.trim().toLowerCase()===name); });
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.getElementById(`tab-${name}`)?.classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>{ b.classList.toggle('active', b.textContent.trim().toLowerCase()===name||(name==='feed'&&b.textContent.trim()==='Discover')); });
+  if(name==='library') loadLibraryView();
+  if(name==='profile') loadProfile();
+  if(name==='feed') loadFeed();
 }
-
-function showTabById(id) {
+function showTab(id, btn) {
   document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
   document.getElementById(`tab-${id}`)?.classList.add('active');
-  if(id==='library') loadLibraryView();
-  if(id==='profile') loadProfile();
-}
-
-function showTab(id, btn) {
-  showTabById(id);
   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
+  if(id==='library') loadLibraryView();
+  if(id==='profile') loadProfile();
+  if(id==='feed') loadFeed();
+  // Reset home search labels
+  if(id==='home') {
+    document.querySelectorAll('#tab-home .section-header h2')[0].textContent='📚 Featured Books';
+    document.querySelectorAll('#tab-home .section-header h2')[1].textContent='🎬 Featured Movies';
+    renderGrid('home-books', allBooks.slice(0,6), 'book');
+    renderGrid('home-movies', allMovies.slice(0,6), 'movie');
+  }
 }
 
 // ── BOOT ──
