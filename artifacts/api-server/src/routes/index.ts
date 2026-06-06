@@ -10,6 +10,7 @@ import progressRouter from "./progress";
 import profileRouter from "./profile";
 import feedRouter from "./feed";
 import chatRouter from "./chat";
+import trendingRouter from "./trending";
 
 const router: IRouter = Router();
 
@@ -24,5 +25,6 @@ router.use(progressRouter);
 router.use(profileRouter);
 router.use(feedRouter);
 router.use(chatRouter);
+router.use(trendingRouter);
 
 export default router;
